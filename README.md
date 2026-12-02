@@ -8,7 +8,7 @@ The project has three parts: a registered 4-bit carry look-ahead adder in 180 nm
 
 | Path | Contents |
 |---|---|
-| `Kushwanth_Lanka_2025102072.pdf` | **The project report** (28 pages): Part I (page 2), Part II (page 14), Part III (page 19), netlists and HDL code (page 27) |
+| `project_report.pdf` | **The project report** (28 pages): Part I (page 2), Part II (page 14), Part III (page 19), netlists and HDL code (page 27) |
 | `Part1-4-bit-CLA-Adder/` | MAGIC layouts, ngspice netlists and test benches, plots and screenshots |
 | `Part2-8-bit-SIMD-Adder/` | The same for the SIMD adder, the carry-gating cell and the plain 8-bit adder it is compared with |
 | `Part3-Verilog-FPGA/` | Verilog code, testbenches, Vivado results and bitstreams, photos of the working hardware |
