@@ -1,0 +1,67 @@
+magic
+tech scmos
+timestamp 1793477343
+<< nwell >>
+rect -3 74 375 140
+<< metal1 >>
+rect 0 128 372 136
+rect 0 0 372 8
+<< metal3 >>
+rect 15 78 20 83
+rect 108 78 113 83
+rect 201 78 206 83
+rect 294 78 299 83
+rect 57 69 62 74
+rect 150 69 155 74
+rect 243 69 248 74
+rect 336 69 341 74
+rect 30 49 35 54
+rect 123 49 128 54
+rect 216 49 221 54
+rect 309 49 314 54
+use xnor2  xnor2_0 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 186 0 1 0
+box -3 0 96 140
+use xor2  xor2_0 ../Logic_Gates
+timestamp 1793474835
+transform 1 0 0 0 1 0
+box -3 0 96 140
+use xor2  xor2_1 ../Logic_Gates
+timestamp 1793474835
+transform 1 0 93 0 1 0
+box -3 0 96 140
+use xor2  xor2_2 ../Logic_Gates
+timestamp 1793474835
+transform 1 0 279 0 1 0
+box -3 0 96 140
+<< labels >>
+rlabel metal3 32 51 32 51 0 p0
+port 1 nsew
+rlabel metal3 125 51 125 51 0 p1
+port 2 nsew
+rlabel metal3 218 51 218 51 0 p2
+port 3 nsew
+rlabel metal3 311 51 311 51 0 p3
+port 4 nsew
+rlabel metal3 17 80 17 80 0 c0
+port 5 nsew
+rlabel metal3 110 80 110 80 0 c1
+port 6 nsew
+rlabel metal3 203 80 203 80 0 c2b
+port 7 nsew
+rlabel metal3 296 80 296 80 0 c3
+port 8 nsew
+rlabel metal3 59 71 59 71 0 s0
+port 9 nsew
+rlabel metal3 152 71 152 71 0 s1
+port 10 nsew
+rlabel metal3 245 71 245 71 0 s2
+port 11 nsew
+rlabel metal3 338 71 338 71 0 s3
+port 12 nsew
+rlabel metal1 2 132 2 132 0 VDD
+port 13 nsew
+rlabel metal1 2 4 2 4 0 GND
+port 14 nsew
+<< end >>

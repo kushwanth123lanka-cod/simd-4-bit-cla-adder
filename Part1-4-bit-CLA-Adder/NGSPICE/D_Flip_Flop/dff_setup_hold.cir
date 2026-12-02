@@ -1,0 +1,65 @@
+* Part I Q4: setup time and hold time of the D flip-flop
+* The clock edge under test is the rising edge at 2 ns (50% point at te = 2.025 ns).
+* Setup sweep: D changes tsu BEFORE the edge to the new value  -> does Q pick it up, and how fast?
+* Hold sweep:  D changes th  AFTER  the edge to a wrong value   -> does Q keep the right value?
+* Four flip-flops run side by side: setup with D rising/falling, hold with D falling/rising.
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+
+.param te=2.025n
+.param tsu=300p
+.param th=300p
+
+Vdd VDD gnd 1.8
+VCLK CLK gnd PULSE(0 1.8 0 50p 50p 0.95n 2n)
+
+* setup: new value arrives tsu before the edge (50% point at te - tsu)
+VSR dsr gnd PWL(0 0   {te-tsu-25p} 0   {te-tsu+25p} 1.8)
+VSF dsf gnd PWL(0 1.8 {te-tsu-25p} 1.8 {te-tsu+25p} 0)
+* hold: correct value set up early (1.2 ns), then changes to the wrong value th after the edge
+VHF dhf gnd PWL(0 0   1.2n 0   1.25n 1.8 {te+th-25p} 1.8 {te+th+25p} 0)
+VHR dhr gnd PWL(0 1.8 1.2n 1.8 1.25n 0   {te+th-25p} 0   {te+th+25p} 1.8)
+
+X1 dsr CLK qsr VDD gnd DFF
+X2 dsf CLK qsf VDD gnd DFF
+X3 dhf CLK qhf VDD gnd DFF
+X4 dhr CLK qhr VDD gnd DFF
+XL1 qsr l1 VDD gnd LOADINV
+XL2 qsf l2 VDD gnd LOADINV
+XL3 qhf l3 VDD gnd LOADINV
+XL4 qhr l4 VDD gnd LOADINV
+
+.tran 5p 3.9n
+
+.control
+echo "SETUP SWEEP: tsu  tcq(D rise)  Q(D rise)@3.8n  tcq(D fall)  Q(D fall)@3.8n"
+foreach t 300p 290p 280p 270p 260p 250p 240p 230p 220p 210p 200p 190p 180p 170p 160p 150p 140p 130p 120p 110p 100p 90p 80p 70p 60p 50p 40p 30p 20p 10p 0p -10p -20p -30p -40p -50p -60p -70p -80p -90p -100p -110p -120p -130p -140p -150p
+  alterparam tsu = $t
+  reset
+  run
+  let tcr = 0
+  let tcf = 0
+  meas tran tcr TRIG v(clk) VAL=0.9 RISE=2 TARG v(qsr) VAL=0.9 TD=1.5n RISE=1
+  meas tran tcf TRIG v(clk) VAL=0.9 RISE=2 TARG v(qsf) VAL=0.9 TD=1.5n FALL=1
+  meas tran qr FIND v(qsr) AT=3.8n
+  meas tran qf FIND v(qsf) AT=3.8n
+  echo "SU $t $&tcr $&qr $&tcf $&qf"
+  destroy
+end
+alterparam tsu = 300p
+echo "HOLD SWEEP: th  tcq(Q rise)  Q@3.8n  tcq(Q fall)  Q@3.8n"
+foreach t 300p 290p 280p 270p 260p 250p 240p 230p 220p 210p 200p 190p 180p 170p 160p 150p 140p 130p 120p 110p 100p 90p 80p 70p 60p 50p 40p 30p 20p 10p 0p -10p -20p -30p -40p -50p -60p -70p -80p -90p -100p -110p -120p -130p -140p -150p
+  alterparam th = $t
+  reset
+  run
+  let tcr = 0
+  let tcf = 0
+  meas tran tcr TRIG v(clk) VAL=0.9 RISE=2 TARG v(qhf) VAL=0.9 TD=1.5n RISE=1
+  meas tran tcf TRIG v(clk) VAL=0.9 RISE=2 TARG v(qhr) VAL=0.9 TD=1.5n FALL=1
+  meas tran qr FIND v(qhf) AT=3.8n
+  meas tran qf FIND v(qhr) AT=3.8n
+  echo "HO $t $&tcr $&qr $&tcf $&qf"
+  destroy
+end
+.endc
+.end

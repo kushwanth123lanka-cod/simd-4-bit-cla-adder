@@ -1,0 +1,67 @@
+* Part I Q5: basic cells -- schematic vs post-layout (extracted from MAGIC)
+* Each cell exists twice: the schematic subckt and the extracted *_EXT subckt.
+* Inputs are driven through unit inverters (realistic edges); every output drives the load inverter.
+* The worst delays over every single-input transition are given in the report (Q5).
+.include ../../Technology_Files/TSMC_180nm.txt
+.include cells.cir
+.include inv_ext.cir
+.include nand2_ext.cir
+.include nor2_ext.cir
+.include aoi21_ext.cir
+.include oai21_ext.cir
+.include xor2_ext.cir
+.include xnor2_ext.cir
+
+Vdd VDD gnd 1.8
+* C, B, A count through 000 ... 111; the driver inverters invert the sources
+VA ai gnd PULSE(1.8 0 2n 50p 50p 1.95n 4n)
+VB bi gnd PULSE(1.8 0 4n 50p 50p 3.95n 8n)
+VC ci gnd PULSE(1.8 0 8n 50p 50p 7.95n 16n)
+XDA ai A VDD gnd INV
+XDB bi B VDD gnd INV
+XDC ci C VDD gnd INV
+
+XS1 A     yi_s VDD gnd INV
+XE1 A     yi_e VDD gnd INV_EXT
+XS2 A B   yn_s VDD gnd NAND2
+XE2 A B   yn_e VDD gnd NAND2_EXT
+XS3 A B   yr_s VDD gnd NOR2
+XE3 A B   yr_e VDD gnd NOR2_EXT
+XS4 A B C ya_s VDD gnd AOI21
+XE4 A B C ya_e VDD gnd AOI21_EXT
+XS5 A B C yo_s VDD gnd OAI21
+XE5 A B C yo_e VDD gnd OAI21_EXT
+XS6 A B   yx_s VDD gnd XOR2
+XE6 A B   yx_e VDD gnd XOR2_EXT
+XS7 A B   yq_s VDD gnd XNOR2
+XE7 A B   yq_e VDD gnd XNOR2_EXT
+XL1 yi_s l1 VDD gnd LOADINV
+XL2 yi_e l2 VDD gnd LOADINV
+XL3 yn_s l3 VDD gnd LOADINV
+XL4 yn_e l4 VDD gnd LOADINV
+XL5 yr_s l5 VDD gnd LOADINV
+XL6 yr_e l6 VDD gnd LOADINV
+XL7 ya_s l7 VDD gnd LOADINV
+XL8 ya_e l8 VDD gnd LOADINV
+XL9 yo_s l9 VDD gnd LOADINV
+XL10 yo_e l10 VDD gnd LOADINV
+XL11 yx_s l11 VDD gnd LOADINV
+XL12 yx_e l12 VDD gnd LOADINV
+XL13 yq_s l13 VDD gnd LOADINV
+XL14 yq_e l14 VDD gnd LOADINV
+
+.tran 2p 16n
+
+.control
+run
+* delays, 50% input to 50% output (s = schematic, e = extracted layout)
+meas tran aoi_s_hl TRIG v(A) VAL=0.9 RISE=2 TARG v(ya_s) VAL=0.9 FALL=1 TD=5n
+meas tran aoi_e_hl TRIG v(A) VAL=0.9 RISE=2 TARG v(ya_e) VAL=0.9 FALL=1 TD=5n
+meas tran oai_s_hl TRIG v(C) VAL=0.9 RISE=1 TARG v(yo_s) VAL=0.9 FALL=1
+meas tran oai_e_hl TRIG v(C) VAL=0.9 RISE=1 TARG v(yo_e) VAL=0.9 FALL=1
+meas tran xor_s_lh TRIG v(A) VAL=0.9 RISE=1 TARG v(yx_s) VAL=0.9 RISE=1
+meas tran xor_e_lh TRIG v(A) VAL=0.9 RISE=1 TARG v(yx_e) VAL=0.9 RISE=1
+set curplottitle=kushwanth_lanka-2025102072-P1-Q5-cells-sch-vs-layout
+plot v(A)+20 v(B)+18 v(C)+16 v(yn_s)+14 v(yn_e)+14 v(yr_s)+12 v(yr_e)+12 v(ya_s)+10 v(ya_e)+10 v(yo_s)+8 v(yo_e)+8 v(yx_s)+6 v(yx_e)+6 v(yq_s)+4 v(yq_e)+4 v(yi_s)+2 v(yi_e)+2
+.endc
+.end

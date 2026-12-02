@@ -1,0 +1,45 @@
+* Functional check of the basic cells: INV, NAND2, NOR2, AOI21, OAI21, XOR2, XNOR2
+* Every output drives the specified load inverter (LOADINV, Wp/Wn = 20/10 lambda)
+.include ../../Technology_Files/TSMC_180nm.txt
+.include cells.cir
+
+Vdd VDD gnd 1.8
+* C, B, A count through 000 ... 111 (A toggles every 2 ns, B every 4 ns, C every 8 ns)
+VA A gnd PULSE(0 1.8 2n 50p 50p 1.95n 4n)
+VB B gnd PULSE(0 1.8 4n 50p 50p 3.95n 8n)
+VC C gnd PULSE(0 1.8 8n 50p 50p 7.95n 16n)
+
+Xinv  A     y_inv  VDD gnd INV
+Xnand A B   y_nand VDD gnd NAND2
+Xnor  A B   y_nor  VDD gnd NOR2
+Xaoi  A B C y_aoi  VDD gnd AOI21
+Xoai  A B C y_oai  VDD gnd OAI21
+Xxor  A B   y_xor  VDD gnd XOR2
+Xxnor A B   y_xnor VDD gnd XNOR2
+
+* load inverters
+XL1 y_inv  l1 VDD gnd LOADINV
+XL2 y_nand l2 VDD gnd LOADINV
+XL3 y_nor  l3 VDD gnd LOADINV
+XL4 y_aoi  l4 VDD gnd LOADINV
+XL5 y_oai  l5 VDD gnd LOADINV
+XL6 y_xor  l6 VDD gnd LOADINV
+XL7 y_xnor l7 VDD gnd LOADINV
+
+.tran 10p 16n
+
+.control
+run
+* sample in the middle of each input combination CBA = 000, 011, 100, 111
+meas tran aoi_011 FIND v(y_aoi) AT=7n
+meas tran aoi_100 FIND v(y_aoi) AT=9n
+meas tran oai_100 FIND v(y_oai) AT=9n
+meas tran oai_101 FIND v(y_oai) AT=11n
+meas tran xor_01  FIND v(y_xor) AT=3n
+meas tran xnor_01 FIND v(y_xnor) AT=3n
+meas tran tp_inv_hl TRIG v(A) VAL=0.9 RISE=1 TARG v(y_inv) VAL=0.9 FALL=1
+meas tran tp_inv_lh TRIG v(A) VAL=0.9 FALL=1 TARG v(y_inv) VAL=0.9 RISE=1
+set curplottitle=kushwanth_lanka-2025102072-P1-Q3-cells
+plot v(A)+16 v(B)+14 v(C)+12 v(y_nand)+10 v(y_nor)+8 v(y_aoi)+6 v(y_oai)+4 v(y_xor)+2 v(y_xnor)
+.endc
+.end

@@ -1,0 +1,117 @@
+magic
+tech scmos
+timestamp 1794486424
+<< metal1 >>
+rect -36 38 -31 43
+rect 827 38 832 43
+rect 372 7 822 8
+rect 372 2 817 7
+rect 372 0 822 2
+<< m2contact >>
+rect 827 130 832 135
+rect 895 130 900 135
+rect 817 2 822 7
+rect 849 2 854 7
+<< metal2 >>
+rect 832 130 895 135
+rect 822 2 849 7
+<< metal3 >>
+rect 15 374 20 379
+rect 202 374 207 379
+rect 389 374 394 379
+rect 576 374 581 379
+rect 900 374 905 379
+rect 1087 374 1092 379
+rect 1274 374 1279 379
+rect 1461 374 1466 379
+rect 30 345 35 350
+rect 217 345 222 350
+rect 404 345 409 350
+rect 591 345 596 350
+rect 915 345 920 350
+rect 1102 345 1107 350
+rect 1289 345 1294 350
+rect 1476 345 1481 350
+rect 12 207 17 212
+rect 769 196 774 203
+rect 897 196 902 212
+rect 1654 198 1659 203
+rect 57 69 62 74
+rect 150 69 155 74
+rect 243 69 248 74
+rect 336 69 341 74
+rect 942 69 947 74
+rect 1035 69 1040 74
+rect 1128 69 1133 74
+rect 1221 69 1226 74
+<< m4contact >>
+rect 769 191 774 196
+rect 897 191 902 196
+<< metal4 >>
+rect 774 191 897 196
+use adder4  adder4_0 ../Intermediate_Blocks
+timestamp 1794486423
+transform 1 0 0 0 1 0
+box -98 0 833 436
+use adder4  adder4_1 ../Intermediate_Blocks
+timestamp 1794486423
+transform 1 0 885 0 1 0
+box -98 0 833 436
+<< labels >>
+rlabel metal3 32 347 32 347 0 a0
+port 1 nsew
+rlabel metal3 219 347 219 347 0 a1
+port 2 nsew
+rlabel metal3 406 347 406 347 0 a2
+port 3 nsew
+rlabel metal3 593 347 593 347 0 a3
+port 4 nsew
+rlabel metal3 917 347 917 347 0 a4
+port 5 nsew
+rlabel metal3 1104 347 1104 347 0 a5
+port 6 nsew
+rlabel metal3 1291 347 1291 347 0 a6
+port 7 nsew
+rlabel metal3 1478 347 1478 347 0 a7
+port 8 nsew
+rlabel metal3 17 376 17 376 0 b0
+port 9 nsew
+rlabel metal3 204 376 204 376 0 b1
+port 10 nsew
+rlabel metal3 391 376 391 376 0 b2
+port 11 nsew
+rlabel metal3 578 376 578 376 0 b3
+port 12 nsew
+rlabel metal3 902 376 902 376 0 b4
+port 13 nsew
+rlabel metal3 1089 376 1089 376 0 b5
+port 14 nsew
+rlabel metal3 1276 376 1276 376 0 b6
+port 15 nsew
+rlabel metal3 1463 376 1463 376 0 b7
+port 16 nsew
+rlabel metal3 14 209 14 209 0 cin
+port 17 nsew
+rlabel metal3 59 71 59 71 0 s0
+port 18 nsew
+rlabel metal3 152 71 152 71 0 s1
+port 19 nsew
+rlabel metal3 245 71 245 71 0 s2
+port 20 nsew
+rlabel metal3 338 71 338 71 0 s3
+port 21 nsew
+rlabel metal3 944 71 944 71 0 s4
+port 22 nsew
+rlabel metal3 1037 71 1037 71 0 s5
+port 23 nsew
+rlabel metal3 1130 71 1130 71 0 s6
+port 24 nsew
+rlabel metal3 1223 71 1223 71 0 s7
+port 25 nsew
+rlabel metal3 1656 200 1656 200 0 cout
+port 26 nsew
+rlabel metal1 829 40 829 40 0 VDD
+port 27 nsew
+rlabel metal1 -34 40 -34 40 0 GND
+port 28 nsew
+<< end >>

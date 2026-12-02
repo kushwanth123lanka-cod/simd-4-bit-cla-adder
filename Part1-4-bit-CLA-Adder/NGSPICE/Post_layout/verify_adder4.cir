@@ -1,0 +1,37 @@
+* Part I: adder4 -- schematic vs post-layout (extracted), all 512 input patterns
+* inputs count in binary (a0 = bit 0), one pattern every 1 ns
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include ../Pre_layout/cla.cir
+.include adder4_ext.cir
+Vdd VDD gnd 1.8
+Va0 a0 gnd PULSE(0 1.8 1n 50p 50p 950p 2n)
+Va1 a1 gnd PULSE(0 1.8 2n 50p 50p 1950p 4n)
+Va2 a2 gnd PULSE(0 1.8 4n 50p 50p 3950p 8n)
+Va3 a3 gnd PULSE(0 1.8 8n 50p 50p 7950p 16n)
+Vb0 b0 gnd PULSE(0 1.8 16n 50p 50p 15950p 32n)
+Vb1 b1 gnd PULSE(0 1.8 32n 50p 50p 31950p 64n)
+Vb2 b2 gnd PULSE(0 1.8 64n 50p 50p 63950p 128n)
+Vb3 b3 gnd PULSE(0 1.8 128n 50p 50p 127950p 256n)
+Vc0 c0 gnd PULSE(0 1.8 256n 50p 50p 255950p 512n)
+XS a0 a1 a2 a3 b0 b1 b2 b3 c0 s0_s s1_s s2_s s3_s c4_s VDD gnd CLA_ADDER4
+XE a0 a1 a2 a3 b0 b1 b2 b3 c0 s0_e s1_e s2_e s3_e c4_e VDD gnd ADDER4_EXT
+XLs0s s0_s ls0s VDD gnd LOADINV
+XLs0e s0_e ls0e VDD gnd LOADINV
+XLs1s s1_s ls1s VDD gnd LOADINV
+XLs1e s1_e ls1e VDD gnd LOADINV
+XLs2s s2_s ls2s VDD gnd LOADINV
+XLs2e s2_e ls2e VDD gnd LOADINV
+XLs3s s3_s ls3s VDD gnd LOADINV
+XLs3e s3_e ls3e VDD gnd LOADINV
+XLc4s c4_s lc4s VDD gnd LOADINV
+XLc4e c4_e lc4e VDD gnd LOADINV
+.tran 20p 512n
+.control
+run
+linearize v(a0) v(a1) v(a2) v(a3) v(b0) v(b1) v(b2) v(b3) v(c0) v(s0_s) v(s0_e) v(s1_s) v(s1_e) v(s2_s) v(s2_e) v(s3_s) v(s3_e) v(c4_s) v(c4_e)
+wrdata verify_adder4.txt v(a0) v(a1) v(a2) v(a3) v(b0) v(b1) v(b2) v(b3) v(c0) v(s0_s) v(s0_e) v(s1_s) v(s1_e) v(s2_s) v(s2_e) v(s3_s) v(s3_e) v(c4_s) v(c4_e)
+set curplottitle=kushwanth_lanka-2025102072-P1-adder4-sch-vs-layout
+plot v(s0_s)+0 v(s0_e)+0 v(s1_s)+2 v(s1_e)+2 v(s2_s)+4 v(s2_e)+4 v(s3_s)+6 v(s3_e)+6 v(c4_s)+8 v(c4_e)+8 xlimit 0 32n
+.endc
+.end

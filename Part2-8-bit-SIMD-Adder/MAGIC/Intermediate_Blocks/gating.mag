@@ -1,0 +1,48 @@
+magic
+tech scmos
+timestamp 1794486423
+<< nwell >>
+rect -3 74 108 140
+<< metal1 >>
+rect 0 128 105 136
+rect 0 0 105 8
+<< metal3 >>
+rect 12 59 17 64
+rect 41 55 46 64
+rect 59 59 64 64
+rect 88 55 93 64
+rect 3 41 8 50
+rect 68 41 73 50
+rect 79 41 84 46
+<< m4contact >>
+rect 3 50 8 55
+rect 41 50 46 55
+rect 68 50 73 55
+rect 88 50 93 55
+<< metal4 >>
+rect 8 50 41 55
+rect 73 50 88 55
+use inv  inv_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 0 0 1 0
+box -3 0 32 140
+use inv_x2  inv_x2_0 ../Logic_Gates
+timestamp 1794486423
+transform 1 0 76 0 1 0
+box -3 0 32 140
+use nand2  nand2_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 29 0 1 0
+box -3 0 50 140
+<< labels >>
+rlabel metal3 61 61 61 61 0 c4
+port 1 nsew
+rlabel metal3 14 61 14 61 0 simd
+port 2 nsew
+rlabel metal3 81 43 81 43 0 cin1
+port 3 nsew
+rlabel metal1 2 132 2 132 0 VDD
+port 4 nsew
+rlabel metal1 2 4 2 4 0 GND
+port 5 nsew
+<< end >>

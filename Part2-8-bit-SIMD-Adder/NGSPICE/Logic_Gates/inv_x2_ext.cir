@@ -1,0 +1,14 @@
+* NGSPICE file created from inv_x2.ext - technology: scmos
+
+
+.subckt INV_X2_EXT A Y VDD GND
+M1000 VDD A Y VDD CMOSP w=3.6u l=0.18u
++  ad=3.24p pd=9u as=3.24p ps=9u
+M1001 GND A Y Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.62p ps=5.4u
+C0 A Y 0.06115f
+C1 A GND 0.00257f
+C2 VDD A 0.0232f
+C3 VDD Y 0.01026f
+.ends
+

@@ -1,0 +1,223 @@
+magic
+tech scmos
+timestamp 1793477343
+<< nwell >>
+rect -3 74 798 140
+<< metal1 >>
+rect 0 128 795 136
+rect 0 0 795 8
+<< metal3 >>
+rect 3 30 8 46
+rect 12 39 17 64
+rect 41 59 46 66
+rect 59 57 64 64
+rect 68 50 73 84
+rect 77 59 82 64
+rect 106 59 111 66
+rect 124 48 129 64
+rect 153 59 158 75
+rect 171 59 176 66
+rect 180 50 185 93
+rect 189 59 194 64
+rect 218 59 223 75
+rect 236 59 241 75
+rect 265 59 270 66
+rect 133 21 138 46
+rect 245 12 250 46
+rect 256 3 261 46
+rect 285 41 290 66
+rect 294 59 299 75
+rect 323 59 328 66
+rect 341 59 346 84
+rect 350 41 355 75
+rect 359 3 364 64
+rect 388 59 393 66
+rect 406 21 411 64
+rect 415 41 420 66
+rect 435 12 440 64
+rect 453 59 458 84
+rect 471 59 476 93
+rect 462 3 467 46
+rect 500 12 505 64
+rect 518 21 523 64
+rect 547 48 552 64
+rect 527 12 532 46
+rect 565 30 570 64
+rect 583 57 588 64
+rect 574 50 579 55
+rect 612 21 617 64
+rect 630 39 635 64
+rect 648 59 653 84
+rect 677 59 682 66
+rect 639 41 644 46
+rect 695 30 700 64
+rect 713 59 718 75
+rect 704 50 709 55
+rect 742 12 747 64
+rect 760 30 765 64
+rect 769 50 774 55
+rect 778 3 783 64
+<< m4contact >>
+rect 180 93 185 98
+rect 68 84 73 89
+rect 41 66 46 71
+rect 59 52 64 57
+rect 153 75 158 80
+rect 106 66 111 71
+rect 171 66 176 71
+rect 471 93 476 98
+rect 341 84 346 89
+rect 218 75 223 80
+rect 236 75 241 80
+rect 294 75 299 80
+rect 265 66 270 71
+rect 285 66 290 71
+rect 124 43 129 48
+rect 12 34 17 39
+rect 3 25 8 30
+rect 133 16 138 21
+rect 245 7 250 12
+rect 323 66 328 71
+rect 453 84 458 89
+rect 350 75 355 80
+rect 388 66 393 71
+rect 256 -2 261 3
+rect 415 66 420 71
+rect 406 16 411 21
+rect 648 84 653 89
+rect 435 7 440 12
+rect 359 -2 364 3
+rect 518 16 523 21
+rect 500 7 505 12
+rect 547 43 552 48
+rect 583 52 588 57
+rect 565 25 570 30
+rect 713 75 718 80
+rect 677 66 682 71
+rect 630 34 635 39
+rect 695 25 700 30
+rect 612 16 617 21
+rect 527 7 532 12
+rect 760 25 765 30
+rect 742 7 747 12
+rect 462 -2 467 3
+rect 778 -2 783 3
+<< metal4 >>
+rect 185 93 471 98
+rect 73 84 341 89
+rect 346 84 453 89
+rect 458 84 648 89
+rect 158 75 218 80
+rect 241 75 294 80
+rect 355 75 713 80
+rect 46 66 106 71
+rect 176 66 265 71
+rect 290 66 323 71
+rect 328 66 388 71
+rect 420 66 677 71
+rect 64 52 583 57
+rect 129 43 547 48
+rect 17 34 630 39
+rect 8 25 565 30
+rect 570 25 695 30
+rect 700 25 760 30
+rect 138 16 406 21
+rect 411 16 518 21
+rect 523 16 612 21
+rect 250 7 435 12
+rect 440 7 500 12
+rect 532 7 742 12
+rect 261 -2 359 3
+rect 467 -2 778 3
+use aoi21  aoi21_0 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 311 0 1 0
+box -3 0 68 140
+use aoi21  aoi21_1 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 423 0 1 0
+box -3 0 68 140
+use aoi21  aoi21_2 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 600 0 1 0
+box -3 0 68 140
+use inv  inv_0 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 0 0 1 0
+box -3 0 32 140
+use inv  inv_1 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 253 0 1 0
+box -3 0 32 140
+use inv  inv_2 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 282 0 1 0
+box -3 0 32 140
+use nand2  nand2_0 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 376 0 1 0
+box -3 0 50 140
+use nand2  nand2_1 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 488 0 1 0
+box -3 0 50 140
+use nor2  nor2_0 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 94 0 1 0
+box -3 0 50 140
+use nor2  nor2_1 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 206 0 1 0
+box -3 0 50 140
+use oai21  oai21_0 ../Logic_Gates
+timestamp 1793474837
+transform 1 0 29 0 1 0
+box -3 0 68 140
+use oai21  oai21_1 ../Logic_Gates
+timestamp 1793474837
+transform 1 0 141 0 1 0
+box -3 0 68 140
+use oai21  oai21_2 ../Logic_Gates
+timestamp 1793474837
+transform 1 0 535 0 1 0
+box -3 0 68 140
+use oai21  oai21_3 ../Logic_Gates
+timestamp 1793474837
+transform 1 0 665 0 1 0
+box -3 0 68 140
+use oai21  oai21_4 ../Logic_Gates
+timestamp 1793474837
+transform 1 0 730 0 1 0
+box -3 0 68 140
+<< labels >>
+rlabel metal3 585 61 585 61 0 gb0
+port 1 nsew
+rlabel metal3 79 61 79 61 0 gb1
+port 2 nsew
+rlabel metal3 173 61 173 61 0 gb2
+port 3 nsew
+rlabel metal3 191 61 191 61 0 gb3
+port 4 nsew
+rlabel metal3 549 61 549 61 0 tb0
+port 5 nsew
+rlabel metal3 43 61 43 61 0 tb1
+port 6 nsew
+rlabel metal3 238 61 238 61 0 tb2
+port 7 nsew
+rlabel metal3 155 61 155 61 0 tb3
+port 8 nsew
+rlabel metal3 14 61 14 61 0 c0
+port 9 nsew
+rlabel metal3 576 52 576 52 0 c1
+port 10 nsew
+rlabel metal3 641 43 641 43 0 c2b
+port 11 nsew
+rlabel metal3 706 52 706 52 0 c3
+port 12 nsew
+rlabel metal3 771 52 771 52 0 c4
+port 13 nsew
+rlabel metal1 2 132 2 132 0 VDD
+port 14 nsew
+rlabel metal1 2 4 2 4 0 GND
+port 15 nsew
+<< end >>

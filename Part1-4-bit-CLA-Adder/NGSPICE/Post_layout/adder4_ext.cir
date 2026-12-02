@@ -1,0 +1,1205 @@
+* NGSPICE file created from adder4.ext - technology: scmos
+
+.subckt ADDER4_EXT a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 VDD GND
+M1000 oai21_4/a_3_16# inv_0/Y c4 Gnd CMOSN w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.296p ps=3.24u
+M1001 oai21_4/a_15_80# oai21_4/A VDD VDD CMOSP w=3.6u l=0.18u
++  ad=2.592p pd=5.04u as=3.24p ps=9u
+M1002 VDD oai21_4/C c4 VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=2.106p ps=5.04u
+M1003 c4 oai21_4/A oai21_4/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1004 c4 inv_0/Y oai21_4/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=2.106p pd=5.04u as=2.592p ps=5.04u
+M1005 GND oai21_4/C oai21_4/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1006 oai21_3/C oai21_0/Y aoi21_0/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.053p pd=3.24u as=1.296p ps=3.24u
+M1007 oai21_3/C inv_2/Y aoi21_0/a_3_80# VDD CMOSP w=3.6u l=0.18u
++  ad=2.592p pd=5.04u as=3.24p ps=9u
+M1008 aoi21_0/a_15_16# inv_2/Y GND Gnd CMOSN w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1009 VDD inv_1/Y aoi21_0/a_3_80# VDD CMOSP w=3.6u l=0.18u
++  ad=3.24p pd=9u as=2.592p ps=5.04u
+M1010 aoi21_0/a_3_80# oai21_0/Y oai21_3/C VDD CMOSP w=3.6u l=0.18u
++  ad=2.592p pd=5.04u as=2.592p ps=5.04u
+M1011 GND inv_1/Y oai21_3/C Gnd CMOSN w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=1.053p ps=3.24u
+M1012 oai21_4/C oai21_0/Y aoi21_1/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=2.106p pd=6.48u as=2.592p ps=6.48u
+M1013 oai21_4/C nor2_1/Y aoi21_1/a_3_80# VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=8.424p ps=19.08u
+M1014 aoi21_1/a_15_16# nor2_1/Y GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=54.756p ps=0.24048m
+M1015 VDD oai21_1/Y aoi21_1/a_3_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0.11275n pd=0.40968m as=0 ps=0
+M1016 aoi21_1/a_3_80# oai21_0/Y oai21_4/C VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1017 GND oai21_1/Y oai21_4/C Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1018 xor2_0/a_26_16# c0 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1019 xor2_0/a_42_80# c0 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=4.68u as=1.62p ps=8.1u
+M1020 s0 xor2_0/a_3_16# xor2_0/a_42_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0.972p pd=4.14u as=1.944p ps=4.68u
+M1021 xor2_0/a_42_16# c0 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=2.88u as=0.81p ps=4.5u
+M1022 s0 xor2_3/Y xor2_0/a_42_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.486p pd=2.34u as=0.972p ps=2.88u
+M1023 xor2_0/a_64_80# xor2_3/Y s0 VDD CMOSP w=3.6u l=0.18u
++  ad=2.916p pd=5.22u as=0.972p ps=4.14u
+M1024 xor2_0/a_64_16# xor2_0/a_3_16# s0 Gnd CMOSN w=1.8u l=0.18u
++  ad=1.458p pd=3.42u as=0.486p ps=2.34u
+M1025 VDD xor2_3/Y xor2_0/a_3_16# VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1026 GND xor2_3/Y xor2_0/a_3_16# Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1027 VDD xor2_0/a_26_16# xor2_0/a_64_80# VDD CMOSP w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=2.916p ps=5.22u
+M1028 xor2_0/a_26_16# c0 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1029 GND xor2_0/a_26_16# xor2_0/a_64_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=1.458p ps=3.42u
+M1030 xnor2_0/B c0 aoi21_2/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=2.106p pd=6.48u as=2.592p ps=6.48u
+M1031 xnor2_0/B nor2_0/Y aoi21_2/a_3_80# VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=8.424p ps=19.08u
+M1032 aoi21_2/a_15_16# nor2_0/Y GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1033 VDD oai21_0/Y aoi21_2/a_3_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1034 aoi21_2/a_3_80# c0 xnor2_0/B VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1035 GND oai21_0/Y xnor2_0/B Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1036 xor2_1/a_26_16# xor2_1/B VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0 ps=0
+M1037 xor2_1/a_42_80# xor2_1/B VDD VDD CMOSP w=3.6u l=0.18u
++  ad=3.888p pd=9.36u as=0 ps=0
+M1038 s1 xor2_1/a_3_16# xor2_1/a_42_80# VDD CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1039 xor2_1/a_42_16# xor2_1/B GND Gnd CMOSN w=1.8u l=0.18u
++  ad=1.944p pd=5.76u as=0 ps=0
+M1040 s1 xor2_4/Y xor2_1/a_42_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0 ps=0
+M1041 xor2_1/a_64_80# xor2_4/Y s1 VDD CMOSP w=3.6u l=0.18u
++  ad=5.832p pd=10.44u as=0 ps=0
+M1042 xor2_1/a_64_16# xor2_1/a_3_16# s1 Gnd CMOSN w=1.8u l=0.18u
++  ad=2.916p pd=6.84u as=0 ps=0
+M1043 VDD xor2_4/Y xor2_1/a_3_16# VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+M1044 GND xor2_4/Y xor2_1/a_3_16# Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1045 VDD xor2_1/a_26_16# xor2_1/a_64_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1046 xor2_1/a_26_16# xor2_1/B GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0 ps=0
+M1047 GND xor2_1/a_26_16# xor2_1/a_64_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1048 xor2_2/a_26_16# xor2_2/B VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0 ps=0
+M1049 xor2_2/a_42_80# xor2_2/B VDD VDD CMOSP w=3.6u l=0.18u
++  ad=3.888p pd=9.36u as=0 ps=0
+M1050 s3 xor2_2/a_3_16# xor2_2/a_42_80# VDD CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1051 xor2_2/a_42_16# xor2_2/B GND Gnd CMOSN w=1.8u l=0.18u
++  ad=1.944p pd=5.76u as=0 ps=0
+M1052 s3 xor2_6/Y xor2_2/a_42_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0 ps=0
+M1053 xor2_2/a_64_80# xor2_6/Y s3 VDD CMOSP w=3.6u l=0.18u
++  ad=5.832p pd=10.44u as=0 ps=0
+M1054 xor2_2/a_64_16# xor2_2/a_3_16# s3 Gnd CMOSN w=1.8u l=0.18u
++  ad=2.916p pd=6.84u as=0 ps=0
+M1055 VDD xor2_6/Y xor2_2/a_3_16# VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+M1056 GND xor2_6/Y xor2_2/a_3_16# Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1057 VDD xor2_2/a_26_16# xor2_2/a_64_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1058 xor2_2/a_26_16# xor2_2/B GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0 ps=0
+M1059 GND xor2_2/a_26_16# xor2_2/a_64_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1060 xor2_3/a_26_16# b0 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0 ps=0
+M1061 xor2_3/a_42_80# b0 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=3.888p pd=9.36u as=0 ps=0
+M1062 xor2_3/Y xor2_3/a_3_16# xor2_3/a_42_80# VDD CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1063 xor2_3/a_42_16# b0 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=1.944p pd=5.76u as=0 ps=0
+M1064 xor2_3/Y a0 xor2_3/a_42_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0 ps=0
+M1065 xor2_3/a_64_80# a0 xor2_3/Y VDD CMOSP w=3.6u l=0.18u
++  ad=5.832p pd=10.44u as=0 ps=0
+M1066 xor2_3/a_64_16# xor2_3/a_3_16# xor2_3/Y Gnd CMOSN w=1.8u l=0.18u
++  ad=2.916p pd=6.84u as=0 ps=0
+M1067 VDD a0 xor2_3/a_3_16# VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+M1068 GND a0 xor2_3/a_3_16# Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1069 VDD xor2_3/a_26_16# xor2_3/a_64_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1070 xor2_3/a_26_16# b0 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0 ps=0
+M1071 GND xor2_3/a_26_16# xor2_3/a_64_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1072 nor2_0/Y nor2_2/Y GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.648p ps=2.34u
+M1073 nor2_0/a_15_80# nor2_3/Y VDD VDD CMOSP w=3.6u l=0.18u
++  ad=2.592p pd=5.04u as=3.24p ps=9u
+M1074 GND nor2_3/Y nor2_0/Y Gnd CMOSN w=0.9u l=0.18u
++  ad=0.648p pd=2.34u as=0.81p ps=3.6u
+M1075 nor2_0/Y nor2_2/Y nor2_0/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=3.24p pd=9u as=2.592p ps=5.04u
+M1076 xor2_4/a_26_16# b1 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0 ps=0
+M1077 xor2_4/a_42_80# b1 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=3.888p pd=9.36u as=0 ps=0
+M1078 xor2_4/Y xor2_4/a_3_16# xor2_4/a_42_80# VDD CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1079 xor2_4/a_42_16# b1 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=1.944p pd=5.76u as=0 ps=0
+M1080 xor2_4/Y a1 xor2_4/a_42_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0 ps=0
+M1081 xor2_4/a_64_80# a1 xor2_4/Y VDD CMOSP w=3.6u l=0.18u
++  ad=5.832p pd=10.44u as=0 ps=0
+M1082 xor2_4/a_64_16# xor2_4/a_3_16# xor2_4/Y Gnd CMOSN w=1.8u l=0.18u
++  ad=2.916p pd=6.84u as=0 ps=0
+M1083 VDD a1 xor2_4/a_3_16# VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+M1084 GND a1 xor2_4/a_3_16# Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1085 VDD xor2_4/a_26_16# xor2_4/a_64_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1086 xor2_4/a_26_16# b1 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0 ps=0
+M1087 GND xor2_4/a_26_16# xor2_4/a_64_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1088 nor2_1/Y inv_2/A GND Gnd CMOSN w=0.9u l=0.18u
++  ad=1.62p pd=7.2u as=0 ps=0
+M1089 nor2_1/a_15_80# nor2_5/Y VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1090 GND nor2_5/Y nor2_1/Y Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1091 nor2_1/Y inv_2/A nor2_1/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=3.24p pd=9u as=0 ps=0
+M1092 xor2_6/a_26_16# b3 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0 ps=0
+M1093 xor2_6/a_42_80# b3 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=3.888p pd=9.36u as=0 ps=0
+M1094 xor2_6/Y xor2_6/a_3_16# xor2_6/a_42_80# VDD CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1095 xor2_6/a_42_16# b3 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=1.944p pd=5.76u as=0 ps=0
+M1096 xor2_6/Y a3 xor2_6/a_42_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0 ps=0
+M1097 xor2_6/a_64_80# a3 xor2_6/Y VDD CMOSP w=3.6u l=0.18u
++  ad=5.832p pd=10.44u as=0 ps=0
+M1098 xor2_6/a_64_16# xor2_6/a_3_16# xor2_6/Y Gnd CMOSN w=1.8u l=0.18u
++  ad=2.916p pd=6.84u as=0 ps=0
+M1099 VDD a3 xor2_6/a_3_16# VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+M1100 GND a3 xor2_6/a_3_16# Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1101 VDD xor2_6/a_26_16# xor2_6/a_64_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1102 xor2_6/a_26_16# b3 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0 ps=0
+M1103 GND xor2_6/a_26_16# xor2_6/a_64_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1104 xor2_5/a_26_16# b2 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0 ps=0
+M1105 xor2_5/a_42_80# b2 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=3.888p pd=9.36u as=0 ps=0
+M1106 xor2_5/Y xor2_5/a_3_16# xor2_5/a_42_80# VDD CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1107 xor2_5/a_42_16# b2 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=1.944p pd=5.76u as=0 ps=0
+M1108 xor2_5/Y a2 xor2_5/a_42_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0 ps=0
+M1109 xor2_5/a_64_80# a2 xor2_5/Y VDD CMOSP w=3.6u l=0.18u
++  ad=5.832p pd=10.44u as=0 ps=0
+M1110 xor2_5/a_64_16# xor2_5/a_3_16# xor2_5/Y Gnd CMOSN w=1.8u l=0.18u
++  ad=2.916p pd=6.84u as=0 ps=0
+M1111 VDD a2 xor2_5/a_3_16# VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+M1112 GND a2 xor2_5/a_3_16# Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1113 VDD xor2_5/a_26_16# xor2_5/a_64_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1114 xor2_5/a_26_16# b2 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0 ps=0
+M1115 GND xor2_5/a_26_16# xor2_5/a_64_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1116 nor2_2/Y b0 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=1.62p pd=7.2u as=0 ps=0
+M1117 nor2_2/a_15_80# a0 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1118 GND a0 nor2_2/Y Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1119 nor2_2/Y b0 nor2_2/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=3.24p pd=9u as=0 ps=0
+M1120 inv_2/A b2 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=1.62p pd=7.2u as=0 ps=0
+M1121 nor2_4/a_15_80# a2 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1122 GND a2 inv_2/A Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1123 inv_2/A b2 nor2_4/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=3.24p pd=9u as=0 ps=0
+M1124 nor2_3/Y b1 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=1.62p pd=7.2u as=0 ps=0
+M1125 nor2_3/a_15_80# a1 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1126 GND a1 nor2_3/Y Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1127 nor2_3/Y b1 nor2_3/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=3.24p pd=9u as=0 ps=0
+M1128 nor2_5/Y b3 GND Gnd CMOSN w=0.9u l=0.18u
++  ad=1.62p pd=7.2u as=0 ps=0
+M1129 nor2_5/a_15_80# a3 VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1130 GND a3 nor2_5/Y Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1131 nor2_5/Y b3 nor2_5/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=3.24p pd=9u as=0 ps=0
+M1132 VDD c0 inv_0/Y VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.62p ps=5.4u
+M1133 GND c0 inv_0/Y Gnd CMOSN w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.81p ps=3.6u
+M1134 VDD inv_1/A inv_1/Y VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=1.62p ps=5.4u
+M1135 GND inv_1/A inv_1/Y Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0.81p ps=3.6u
+M1136 VDD inv_2/A inv_2/Y VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=1.62p ps=5.4u
+M1137 GND inv_2/A inv_2/Y Gnd CMOSN w=0.9u l=0.18u
++  ad=0 pd=0 as=0.81p ps=3.6u
+M1138 oai21_3/A nor2_0/Y nand2_0/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1139 VDD inv_2/Y oai21_3/A VDD CMOSP w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1140 oai21_3/A nor2_0/Y VDD VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1141 nand2_0/a_15_16# inv_2/Y GND Gnd CMOSN w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1142 oai21_2/C b0 nand2_2/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=2.592p ps=6.48u
+M1143 VDD a0 oai21_2/C VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=3.24p ps=10.8u
+M1144 oai21_2/C b0 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1145 nand2_2/a_15_16# a0 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1146 oai21_4/A nor2_0/Y nand2_1/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=2.592p ps=6.48u
+M1147 VDD nor2_1/Y oai21_4/A VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=3.24p ps=10.8u
+M1148 oai21_4/A nor2_0/Y VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1149 nand2_1/a_15_16# nor2_1/Y GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1150 oai21_0/C b1 nand2_3/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=2.592p ps=6.48u
+M1151 VDD a1 oai21_0/C VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=3.24p ps=10.8u
+M1152 oai21_0/C b1 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1153 nand2_3/a_15_16# a1 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1154 oai21_0/a_3_16# oai21_2/C oai21_0/Y Gnd CMOSN w=1.8u l=0.18u
++  ad=4.212p pd=11.88u as=2.592p ps=6.48u
+M1155 oai21_0/a_15_80# nor2_3/Y VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1156 VDD oai21_0/C oai21_0/Y VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=4.212p ps=10.08u
+M1157 oai21_0/Y nor2_3/Y oai21_0/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1158 oai21_0/Y oai21_2/C oai21_0/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1159 GND oai21_0/C oai21_0/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1160 xnor2_0/a_26_16# xnor2_0/B VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1161 xnor2_0/a_42_80# xnor2_0/a_26_16# VDD VDD CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=4.68u as=1.62p ps=8.1u
+M1162 s2 xnor2_0/a_3_16# xnor2_0/a_42_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0.972p pd=4.14u as=1.944p ps=4.68u
+M1163 xnor2_0/a_42_16# xnor2_0/a_26_16# GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=2.88u as=0.81p ps=4.5u
+M1164 s2 xor2_5/Y xnor2_0/a_42_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.486p pd=2.34u as=0.972p ps=2.88u
+M1165 xnor2_0/a_64_80# xor2_5/Y s2 VDD CMOSP w=3.6u l=0.18u
++  ad=2.916p pd=5.22u as=0.972p ps=4.14u
+M1166 xnor2_0/a_64_16# xnor2_0/a_3_16# s2 Gnd CMOSN w=1.8u l=0.18u
++  ad=1.458p pd=3.42u as=0.486p ps=2.34u
+M1167 VDD xor2_5/Y xnor2_0/a_3_16# VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1168 GND xor2_5/Y xnor2_0/a_3_16# Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1169 VDD xnor2_0/B xnor2_0/a_64_80# VDD CMOSP w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=2.916p ps=5.22u
+M1170 xnor2_0/a_26_16# xnor2_0/B GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1171 GND xnor2_0/B xnor2_0/a_64_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=1.458p ps=3.42u
+M1172 inv_1/A b2 nand2_4/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=2.592p ps=6.48u
+M1173 VDD a2 inv_1/A VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=3.24p ps=10.8u
+M1174 inv_1/A b2 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1175 nand2_4/a_15_16# a2 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1176 oai21_2/a_3_16# inv_0/Y xor2_1/B Gnd CMOSN w=1.8u l=0.18u
++  ad=4.212p pd=11.88u as=2.592p ps=6.48u
+M1177 oai21_2/a_15_80# nor2_2/Y VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1178 VDD oai21_2/C xor2_1/B VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=4.212p ps=10.08u
+M1179 xor2_1/B nor2_2/Y oai21_2/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1180 xor2_1/B inv_0/Y oai21_2/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1181 GND oai21_2/C oai21_2/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1182 oai21_1/a_3_16# inv_1/A oai21_1/Y Gnd CMOSN w=1.8u l=0.18u
++  ad=4.212p pd=11.88u as=2.592p ps=6.48u
+M1183 oai21_1/a_15_80# nor2_5/Y VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1184 VDD oai21_1/C oai21_1/Y VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=4.212p ps=10.08u
+M1185 oai21_1/Y nor2_5/Y oai21_1/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1186 oai21_1/Y inv_1/A oai21_1/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1187 GND oai21_1/C oai21_1/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1188 oai21_1/C b3 nand2_5/a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=2.592p ps=6.48u
+M1189 VDD a3 oai21_1/C VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=3.24p ps=10.8u
+M1190 oai21_1/C b3 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1191 nand2_5/a_15_16# a3 GND Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1192 oai21_3/a_3_16# inv_0/Y xor2_2/B Gnd CMOSN w=1.8u l=0.18u
++  ad=4.212p pd=11.88u as=2.592p ps=6.48u
+M1193 oai21_3/a_15_80# oai21_3/A VDD VDD CMOSP w=3.6u l=0.18u
++  ad=5.184p pd=10.08u as=0 ps=0
+M1194 VDD oai21_3/C xor2_2/B VDD CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=4.212p ps=10.08u
+M1195 xor2_2/B oai21_3/A oai21_3/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1196 xor2_2/B inv_0/Y oai21_3/a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1197 GND oai21_3/C oai21_3/a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+C0 s1 xor2_5/Y 0
+C1 xor2_1/B xnor2_0/B 0.35039f
+C2 xor2_6/Y oai21_0/Y 0.01314f
+C3 VDD inv_1/A 0.45827f
+C4 nor2_0/Y nor2_1/Y 0.03315f
+C5 aoi21_1/a_3_80# oai21_3/A 0.21833f
+C6 xor2_1/B nor2_2/Y 0.02025f
+C7 VDD xor2_6/a_26_16# 0.36748f
+C8 GND inv_2/A 0.01122f
+C9 oai21_1/C oai21_3/a_15_80# 0.00743f
+C10 s0 xor2_4/Y 0
+C11 c0 xor2_1/B 0.0171f
+C12 oai21_4/C xor2_6/Y 0.00153f
+C13 inv_0/Y oai21_0/a_3_16# 0.00696f
+C14 nor2_3/a_15_80# xor2_5/Y 0.00721f
+C15 xor2_5/a_26_16# inv_1/A 0.03721f
+C16 nor2_1/Y oai21_3/A 0.00112f
+C17 b0 oai21_2/C 0.08292f
+C18 oai21_3/C xnor2_0/B 0
+C19 aoi21_1/a_15_16# inv_0/Y 0.00251f
+C20 xor2_6/Y xor2_6/a_42_16# 0
+C21 xor2_3/a_64_80# a0 0
+C22 xor2_2/a_42_80# xor2_6/Y 0
+C23 xor2_2/a_26_16# xor2_2/B 0.14828f
+C24 xor2_2/a_3_16# s3 0.30408f
+C25 oai21_3/C nor2_2/Y 0.19698f
+C26 oai21_3/C c0 0.00642f
+C27 aoi21_1/a_3_80# VDD 0.02102f
+C28 inv_2/Y nor2_3/Y 0.00206f
+C29 xor2_1/B inv_0/Y 0.15081f
+C30 xor2_4/a_64_80# a1 0
+C31 oai21_4/a_3_16# oai21_4/A 0.01838f
+C32 VDD nor2_1/Y 0.0915f
+C33 VDD xor2_4/Y 0.15335f
+C34 inv_2/Y inv_1/A 0.00487f
+C35 oai21_0/C oai21_0/Y 0.06657f
+C36 b3 oai21_1/C 0.08123f
+C37 xor2_2/B nor2_5/Y 0.00422f
+C38 xor2_3/a_64_16# oai21_2/C 0.00326f
+C39 xor2_6/a_64_80# a3 0
+C40 oai21_3/C inv_0/Y 0.00455f
+C41 xor2_6/Y xor2_6/a_26_16# 0.01792f
+C42 xor2_3/a_3_16# a0 0.33322f
+C43 xor2_1/B s3 0
+C44 xor2_2/a_26_16# xor2_2/a_64_16# 0
+C45 oai21_0/Y oai21_1/Y 0.02126f
+C46 inv_1/Y oai21_2/C 0.01204f
+C47 xor2_1/B xnor2_0/a_42_80# 0.00109f
+C48 oai21_4/C oai21_1/Y 0.06244f
+C49 xor2_4/a_3_16# a1 0.33341f
+C50 GND b1 0.0071f
+C51 oai21_1/C nand2_5/a_15_16# 0
+C52 aoi21_1/a_3_80# xor2_6/Y 0.00304f
+C53 GND xor2_1/a_3_16# 0.11106f
+C54 oai21_4/A xnor2_0/B 0.01104f
+C55 inv_1/Y oai21_1/C 0.00475f
+C56 nor2_3/Y oai21_0/C 0.10678f
+C57 a3 nor2_5/Y 0.00584f
+C58 nor2_1/Y inv_2/Y 0.03112f
+C59 nor2_2/Y oai21_4/A 0
+C60 c0 oai21_4/A 0.11298f
+C61 xor2_6/a_3_16# a3 0.33322f
+C62 xor2_6/Y nor2_1/Y 0.01314f
+C63 nor2_3/Y oai21_1/Y 0.0033f
+C64 oai21_0/C inv_1/A 0
+C65 oai21_2/C oai21_1/C 0.00362f
+C66 oai21_0/Y nor2_5/Y 0.00212f
+C67 b1 xor2_5/Y 0.00307f
+C68 nor2_2/Y oai21_2/a_3_16# 0.00503f
+C69 xor2_1/a_3_16# xor2_5/Y 0.01904f
+C70 c0 oai21_2/a_3_16# 0.00912f
+C71 oai21_4/C nor2_5/Y 0.00689f
+C72 GND xor2_4/a_64_16# 0
+C73 inv_1/A oai21_1/Y 0.11622f
+C74 xor2_0/a_3_16# xor2_4/Y 0.00264f
+C75 VDD xor2_1/a_26_16# 0.36748f
+C76 oai21_3/A oai21_2/a_15_80# 0.0063f
+C77 oai21_0/a_3_16# oai21_2/C 0.00481f
+C78 inv_0/Y oai21_4/A 0.02261f
+C79 nor2_0/Y nand2_1/a_15_16# 0.00702f
+C80 xor2_3/a_3_16# xor2_3/a_26_16# 0.01717f
+C81 xor2_1/B xor2_2/a_64_80# 0.00163f
+C82 nor2_3/Y nor2_5/Y 0.20338f
+C83 inv_0/Y oai21_2/a_3_16# 0.02034f
+C84 inv_2/A oai21_0/Y 0
+C85 nor2_1/Y oai21_0/C 0
+C86 xor2_1/B oai21_2/C 0.07733f
+C87 aoi21_1/a_3_80# oai21_1/Y 0.06139f
+C88 xor2_4/a_3_16# xor2_4/a_26_16# 0.01717f
+C89 oai21_3/C inv_1/Y 0.03427f
+C90 xor2_4/Y xor2_3/a_64_80# 0.00163f
+C91 nor2_5/Y inv_1/A 0.02183f
+C92 oai21_1/a_3_16# oai21_1/Y 0.08765f
+C93 nor2_1/Y oai21_1/Y 0.23379f
+C94 nor2_2/a_15_80# xor2_5/Y 0.0072f
+C95 xor2_1/B oai21_1/C 0.00689f
+C96 oai21_3/C oai21_2/C 0.01046f
+C97 xor2_6/a_3_16# xor2_6/a_26_16# 0.01717f
+C98 GND b2 0.0071f
+C99 xor2_1/B xor2_2/a_3_16# 0
+C100 nor2_3/Y oai21_1/a_15_80# 0.00675f
+C101 inv_2/A nor2_3/Y 0.03113f
+C102 xor2_4/a_42_80# xor2_5/Y 0.0054f
+C103 oai21_3/C oai21_1/C 0.34918f
+C104 aoi21_1/a_3_80# nor2_5/Y 0.01109f
+C105 aoi21_2/a_15_16# xnor2_0/B 0
+C106 xor2_4/Y xor2_3/a_3_16# 0.0021f
+C107 VDD xor2_4/a_64_80# 0.00113f
+C108 aoi21_2/a_3_80# nor2_0/Y 0.08311f
+C109 oai21_1/a_15_80# inv_1/A 0.00293f
+C110 oai21_1/a_3_16# nor2_5/Y 0.00503f
+C111 xor2_0/a_26_16# xor2_1/a_3_16# 0.04159f
+C112 c0 aoi21_2/a_15_16# 0.00887f
+C113 nand2_3/a_15_16# oai21_0/C 0
+C114 b2 xor2_5/Y 0.00325f
+C115 inv_2/A inv_1/A 0.12763f
+C116 nor2_1/Y nor2_5/Y 0.01027f
+C117 xor2_6/Y oai21_2/a_15_80# 0
+C118 aoi21_0/a_15_16# oai21_0/Y 0
+C119 aoi21_2/a_3_80# oai21_3/A 0.01113f
+C120 GND xor2_5/a_64_16# 0
+C121 xor2_4/Y s1 0.11327f
+C122 xnor2_0/B s2 0.01018f
+C123 nor2_1/a_15_80# nor2_3/Y 0.00672f
+C124 nor2_0/Y xnor2_0/B 0.07202f
+C125 GND xor2_5/Y 0.0085f
+C126 xor2_5/a_64_80# a2 0
+C127 aoi21_2/a_15_16# inv_0/Y 0.00236f
+C128 nor2_2/Y nor2_0/Y 0.08697f
+C129 aoi21_0/a_3_80# inv_1/Y 0.06093f
+C130 c0 nor2_0/Y 0.45808f
+C131 VDD xor2_4/a_3_16# 0.16696f
+C132 oai21_3/C xor2_1/B 0
+C133 VDD aoi21_2/a_3_80# 0.08003f
+C134 xor2_3/Y GND 0.01398f
+C135 oai21_4/A oai21_2/C 0.00349f
+C136 oai21_3/A xnor2_0/B 0.00482f
+C137 nor2_1/a_15_80# inv_1/A 0.00675f
+C138 xor2_5/a_64_16# xor2_5/Y 0
+C139 nor2_2/Y oai21_3/A 0.01063f
+C140 aoi21_0/a_3_80# oai21_2/C 0.01f
+C141 c0 oai21_3/A 0.00473f
+C142 inv_2/A nor2_1/Y 0.08642f
+C143 xor2_1/a_42_16# s1 0
+C144 oai21_4/A oai21_1/C 0.00839f
+C145 oai21_2/C oai21_2/a_3_16# 0.0036f
+C146 xnor2_0/a_64_16# s2 0
+C147 c4 oai21_4/C 0.06863f
+C148 b1 nor2_3/Y 0.07691f
+C149 nor2_0/Y inv_0/Y 0.49087f
+C150 aoi21_0/a_3_80# oai21_1/C 0.00916f
+C151 xor2_3/Y xor2_5/Y 0.018f
+C152 GND xnor2_0/a_42_16# 0
+C153 xor2_5/a_3_16# a2 0.33341f
+C154 VDD xnor2_0/B 0.15485f
+C155 VDD nor2_2/Y 0.2055f
+C156 VDD c0 0.21473f
+C157 xor2_0/a_42_16# GND 0
+C158 xor2_0/a_64_16# s0 0
+C159 inv_0/Y oai21_3/A 0.00499f
+C160 xor2_5/a_42_80# xor2_5/Y 0.00655f
+C161 nor2_0/Y nand2_0/a_15_16# 0.00702f
+C162 VDD xor2_5/a_64_80# 0.00113f
+C163 xor2_1/a_42_80# xor2_1/B 0.00111f
+C164 aoi21_2/a_3_80# xor2_6/Y 0.00156f
+C165 GND xor2_2/B 0.01036f
+C166 xor2_1/a_26_16# s1 0.00777f
+C167 xor2_1/a_64_80# xor2_4/Y 0
+C168 xnor2_0/a_64_80# xnor2_0/B 0.0081f
+C169 oai21_3/A oai21_3/a_15_80# 0.00386f
+C170 xnor2_0/a_42_80# s2 0.00113f
+C171 xnor2_0/a_42_16# xor2_5/Y 0
+C172 nand2_0/a_15_16# oai21_3/A 0
+C173 xor2_1/B oai21_4/A 0.01064f
+C174 GND xnor2_0/a_3_16# 0.11106f
+C175 VDD inv_0/Y 0.09388f
+C176 GND a0 0.00684f
+C177 oai21_2/a_15_80# nor2_5/Y 0.00628f
+C178 xor2_0/a_26_16# GND 0.18625f
+C179 xor2_0/a_42_80# s0 0.00113f
+C180 xor2_0/a_42_16# xor2_3/Y 0
+C181 inv_0/Y oai21_3/a_3_16# 0.02088f
+C182 xor2_6/Y xnor2_0/B 0.03725f
+C183 xor2_1/B oai21_2/a_3_16# 0.0873f
+C184 c0 inv_2/Y 0.03299f
+C185 oai21_3/C oai21_4/A 0
+C186 xor2_6/Y nor2_2/Y 0.01114f
+C187 xor2_4/Y b1 0.01412f
+C188 VDD xor2_5/a_3_16# 0.16696f
+C189 GND a3 0.00684f
+C190 c0 xor2_6/Y 0.01024f
+C191 VDD s3 0.01095f
+C192 GND xor2_2/a_64_16# 0
+C193 xor2_1/a_3_16# xor2_4/Y 0.32156f
+C194 xnor2_0/a_26_16# xnor2_0/B 0.34171f
+C195 xnor2_0/a_3_16# xor2_5/Y 0.33213f
+C196 aoi21_0/a_3_80# oai21_3/C 0.10738f
+C197 a0 xor2_5/Y 0.00225f
+C198 xor2_0/a_26_16# xor2_5/Y 0.00127f
+C199 VDD xnor2_0/a_42_80# 0.00113f
+C200 xor2_5/a_3_16# xor2_5/a_26_16# 0.01717f
+C201 GND oai21_0/Y 0.00275f
+C202 VDD b0 0.19006f
+C203 GND xor2_3/a_42_16# 0
+C204 xor2_3/Y a0 0.13407f
+C205 xor2_0/a_42_80# VDD 0.00113f
+C206 xor2_0/a_26_16# xor2_3/Y 0.09158f
+C207 xor2_0/a_3_16# c0 0.01105f
+C208 oai21_4/C GND 0.01933f
+C209 inv_0/Y inv_2/Y 0.03089f
+C210 nor2_0/Y inv_1/Y 0.02078f
+C211 xor2_6/Y inv_0/Y 0.01169f
+C212 VDD b3 0.19006f
+C213 GND xor2_6/a_42_16# 0
+C214 xor2_4/Y xor2_4/a_64_16# 0
+C215 b2 inv_1/A 0.0811f
+C216 inv_2/Y nand2_0/a_15_16# 0.00425f
+C217 nor2_2/Y oai21_0/C 0.20576f
+C218 nor2_0/Y oai21_2/C 0.02363f
+C219 c0 oai21_0/C 0
+C220 xor2_3/Y oai21_0/Y 0.00105f
+C221 GND nor2_3/Y 0.00776f
+C222 xor2_4/Y nor2_2/a_15_80# 0.00145f
+C223 xor2_6/Y s3 0.11327f
+C224 GND xor2_3/a_26_16# 0.18625f
+C225 xor2_3/Y xor2_3/a_42_16# 0
+C226 xor2_0/a_26_16# xor2_0/a_42_16# 0
+C227 xor2_0/a_3_16# xor2_0/a_64_16# 0
+C228 oai21_3/A oai21_2/C 0.01262f
+C229 nor2_0/Y oai21_1/C 0.00222f
+C230 c0 oai21_1/Y 0.30001f
+C231 xor2_2/a_26_16# xnor2_0/B 0.00212f
+C232 aoi21_2/a_3_80# nor2_5/Y 0.0111f
+C233 GND inv_1/A 0.02453f
+C234 VDD inv_1/Y 0.07392f
+C235 GND xor2_6/a_26_16# 0.18625f
+C236 xor2_4/Y xor2_4/a_42_80# 0.00222f
+C237 VDD xor2_2/a_64_80# 0.00113f
+C238 xor2_1/a_3_16# xor2_1/a_26_16# 0.01717f
+C239 oai21_4/A oai21_2/a_3_16# 0.09575f
+C240 oai21_3/A oai21_1/C 0.00894f
+C241 nor2_3/Y xor2_5/Y 0.00422f
+C242 inv_0/Y oai21_0/C 0
+C243 nor2_0/a_15_80# oai21_0/C 0
+C244 xor2_3/a_26_16# xor2_5/Y 0.00206f
+C245 xor2_3/Y nor2_3/Y 0.03346f
+C246 VDD oai21_2/C 0.38785f
+C247 xor2_6/Y b3 0.01104f
+C248 xor2_2/a_42_16# s3 0
+C249 aoi21_1/a_15_16# nor2_0/Y 0.00628f
+C250 VDD xor2_3/a_42_80# 0.00113f
+C251 xor2_3/Y xor2_3/a_26_16# 0.01792f
+C252 xnor2_0/B nor2_5/Y 0.00481f
+C253 xor2_0/a_3_16# xor2_0/a_42_80# 0
+C254 inv_0/Y oai21_1/Y 0.02376f
+C255 nor2_2/Y nor2_5/Y 0.01063f
+C256 xor2_1/B s2 0
+C257 c0 nor2_5/Y 0.00166f
+C258 VDD oai21_1/C 0.45516f
+C259 xor2_1/B nor2_0/Y 0.01713f
+C260 VDD xor2_6/a_42_80# 0.00113f
+C261 GND nor2_1/Y 0.10301f
+C262 oai21_4/C xor2_2/B 0.01102f
+C263 VDD xor2_2/a_3_16# 0.28481f
+C264 GND xor2_4/Y 0.00851f
+C265 inv_1/Y inv_2/Y 0.09375f
+C266 xor2_3/Y oai21_0/a_15_80# 0.0127f
+C267 xor2_6/Y inv_1/Y 0.01169f
+C268 xor2_1/B oai21_3/A 0.00423f
+C269 xor2_6/Y xor2_6/a_64_16# 0
+C270 xor2_3/a_42_16# a0 0
+C271 xor2_2/a_42_80# xor2_2/B 0.0054f
+C272 xor2_2/a_26_16# s3 0.00777f
+C273 xor2_2/a_64_80# xor2_6/Y 0
+C274 oai21_3/C nor2_0/Y 0.00466f
+C275 inv_0/Y nor2_5/Y 0.00224f
+C276 inv_2/Y oai21_2/C 0.02305f
+C277 xor2_6/Y oai21_2/C 0.01208f
+C278 xor2_4/Y xor2_5/Y 0.70625f
+C279 nor2_2/Y inv_2/A 0.31238f
+C280 oai21_3/C oai21_3/A 0
+C281 xor2_4/a_42_16# a1 0
+C282 c0 inv_2/A 0.00111f
+C283 nor2_5/Y oai21_3/a_15_80# 0.0063f
+C284 xor2_3/Y xor2_4/Y 0.00994f
+C285 VDD xor2_1/B 0.19793f
+C286 GND xor2_1/a_42_16# 0
+C287 inv_2/Y oai21_1/C 0.00485f
+C288 xor2_6/Y oai21_1/C 0.01063f
+C289 xor2_6/a_42_16# a3 0
+C290 oai21_4/C oai21_0/Y 0.08445f
+C291 xor2_6/Y xor2_6/a_42_80# 0.00113f
+C292 xor2_3/a_26_16# a0 0.085f
+C293 xor2_3/a_3_16# b0 0.02391f
+C294 xor2_2/a_3_16# xor2_6/Y 0.32995f
+C295 oai21_3/C VDD 0.18359f
+C296 inv_1/Y oai21_0/C 0
+C297 inv_2/A inv_0/Y 0.00113f
+C298 xor2_1/B xnor2_0/a_64_80# 0.00163f
+C299 oai21_3/C oai21_3/a_3_16# 0.00342f
+C300 xor2_4/a_26_16# a1 0.085f
+C301 xor2_4/a_3_16# b1 0.02343f
+C302 xor2_0/a_42_16# xor2_4/Y 0
+C303 GND xor2_1/a_26_16# 0.18625f
+C304 inv_1/Y oai21_1/Y 0.0203f
+C305 oai21_2/C oai21_0/C 0.00306f
+C306 nor2_3/Y oai21_0/Y 0.02527f
+C307 oai21_4/a_3_16# c4 0.06478f
+C308 b3 nor2_5/Y 0.07691f
+C309 nor2_0/Y oai21_4/A 0.12654f
+C310 xor2_1/B inv_2/Y 0.1008f
+C311 xor2_6/a_26_16# a3 0.08501f
+C312 xor2_6/a_3_16# b3 0.02391f
+C313 xor2_3/a_26_16# xor2_3/a_42_16# 0
+C314 xor2_3/a_3_16# xor2_3/a_64_16# 0
+C315 xor2_1/B xor2_6/Y 0.01267f
+C316 oai21_0/C oai21_1/C 0.12532f
+C317 oai21_2/C oai21_1/Y 0.02415f
+C318 oai21_0/Y inv_1/A 0.0019f
+C319 aoi21_0/a_15_16# c0 0.00625f
+C320 oai21_3/A oai21_4/A 0.00304f
+C321 nor2_0/Y oai21_2/a_3_16# 0.00916f
+C322 xor2_1/a_26_16# xor2_5/Y 0.0015f
+C323 xor2_1/B xnor2_0/a_26_16# 0
+C324 oai21_4/C inv_1/A 0.00691f
+C325 xor2_4/a_26_16# xor2_4/a_42_16# 0
+C326 xor2_4/a_3_16# xor2_4/a_64_16# 0
+C327 oai21_3/C inv_2/Y 0.07202f
+C328 xor2_4/Y a0 0.09691f
+C329 oai21_1/C oai21_1/Y 0.06661f
+C330 xor2_0/a_26_16# xor2_4/Y 0.01861f
+C331 oai21_3/C xor2_6/Y 0.02318f
+C332 VDD xor2_1/a_42_80# 0.00113f
+C333 inv_1/Y nor2_5/Y 0.00206f
+C334 oai21_0/a_3_16# oai21_0/C 0.00342f
+C335 xor2_3/a_3_16# oai21_2/C 0.0021f
+C336 xor2_6/a_26_16# xor2_6/a_42_16# 0
+C337 xor2_6/a_3_16# xor2_6/a_64_16# 0
+C338 aoi21_1/a_3_80# oai21_0/Y 0.09287f
+C339 VDD oai21_4/A 0.33f
+C340 aoi21_0/a_15_16# inv_0/Y 0.00251f
+C341 xor2_3/a_3_16# xor2_3/a_42_80# 0
+C342 xor2_2/a_3_16# xor2_2/a_26_16# 0.01717f
+C343 oai21_0/Y oai21_1/a_3_16# 0.01322f
+C344 oai21_4/A oai21_3/a_3_16# 0
+C345 nor2_3/Y inv_1/A 0.21563f
+C346 oai21_2/C nor2_5/Y 0.0067f
+C347 aoi21_1/a_3_80# oai21_4/C 0.06435f
+C348 aoi21_0/a_3_80# VDD 0.08003f
+C349 nor2_1/Y oai21_0/Y 0.04046f
+C350 xor2_4/a_3_16# xor2_4/a_42_80# 0
+C351 VDD a1 0.18846f
+C352 oai21_4/C nor2_1/Y 0.12232f
+C353 nor2_5/Y oai21_1/C 0.10694f
+C354 oai21_0/a_15_80# nor2_3/Y 0.00881f
+C355 xor2_6/a_3_16# xor2_6/a_42_80# 0
+C356 c4 inv_0/Y 0.12152f
+C357 xor2_1/B xor2_2/a_26_16# 0
+C358 oai21_4/a_3_16# GND 0.05891f
+C359 inv_2/A oai21_2/C 0.00612f
+C360 nor2_1/Y nor2_3/Y 0.0033f
+C361 xor2_4/a_64_80# xor2_5/Y 0.00811f
+C362 xor2_1/a_26_16# xnor2_0/a_3_16# 0.04159f
+C363 aoi21_1/a_3_80# inv_1/A 0.01112f
+C364 oai21_3/C oai21_1/Y 0
+C365 xor2_6/Y oai21_4/A 0.00304f
+C366 aoi21_0/a_3_80# inv_2/Y 0.08311f
+C367 aoi21_2/a_15_16# nor2_0/Y 0.00237f
+C368 xor2_4/Y xor2_3/a_26_16# 0.00207f
+C369 GND xor2_4/a_3_16# 0.05214f
+C370 oai21_1/a_3_16# inv_1/A 0.00464f
+C371 aoi21_0/a_3_80# xor2_6/Y 0.00352f
+C372 inv_2/A oai21_1/C 0.02126f
+C373 nor2_1/Y inv_1/A 0.00443f
+C374 xor2_1/B nor2_5/Y 0.0042f
+C375 xor2_1/B s1 0
+C376 xor2_4/a_3_16# xor2_5/Y 0.00207f
+C377 oai21_3/C nor2_5/Y 0.02856f
+C378 GND xnor2_0/B 0.03902f
+C379 xor2_5/a_42_16# a2 0
+C380 VDD xor2_4/a_26_16# 0.36748f
+C381 GND nor2_2/Y 0.00776f
+C382 aoi21_1/a_3_80# nor2_1/Y 0.08311f
+C383 c0 GND 0.07946f
+C384 nor2_1/a_15_80# oai21_1/C 0.00672f
+C385 nor2_0/Y oai21_3/A 0.12198f
+C386 aoi21_0/a_3_80# oai21_0/C 0
+C387 VDD a2 0.18847f
+C388 xor2_1/a_64_16# s1 0
+C389 xor2_5/Y xnor2_0/B 0.1602f
+C390 nor2_2/Y xor2_5/Y 0.00421f
+C391 a1 oai21_0/C 0.06519f
+C392 c0 xor2_5/Y 0
+C393 VDD s2 0.01095f
+C394 GND xnor2_0/a_64_16# 0
+C395 xor2_5/a_26_16# a2 0.08501f
+C396 xor2_5/a_3_16# b2 0.0241f
+C397 GND inv_0/Y 0.01576f
+C398 VDD nor2_0/Y 0.27088f
+C399 VDD s0 0.01095f
+C400 xor2_3/Y c0 0.0228f
+C401 xor2_0/a_64_16# GND 0
+C402 xor2_5/a_64_80# xor2_5/Y 0.00116f
+C403 VDD oai21_3/A 0.25258f
+C404 GND xor2_5/a_3_16# 0.05214f
+C405 xor2_1/a_64_80# xor2_1/B 0.00166f
+C406 xor2_1/a_42_80# s1 0.00113f
+C407 xor2_1/a_42_16# xor2_4/Y 0
+C408 oai21_4/A nor2_5/Y 0.00857f
+C409 oai21_3/A oai21_3/a_3_16# 0.00503f
+C410 xnor2_0/a_64_80# s2 0.00113f
+C411 xnor2_0/a_42_16# xnor2_0/B 0
+C412 aoi21_0/a_3_80# nor2_5/Y 0.00917f
+C413 xor2_5/a_26_16# xor2_5/a_42_16# 0
+C414 xor2_5/a_3_16# xor2_5/a_64_16# 0
+C415 xor2_3/Y inv_0/Y 0.01102f
+C416 GND b0 0.0071f
+C417 xor2_0/a_64_80# s0 0.00113f
+C418 xor2_5/a_3_16# xor2_5/Y 0.30621f
+C419 xor2_2/B xnor2_0/B 0.32476f
+C420 nor2_0/Y inv_2/Y 0.03121f
+C421 xor2_6/Y nor2_0/Y 0.01463f
+C422 VDD xor2_5/a_26_16# 0.36748f
+C423 GND b3 0.0071f
+C424 xor2_1/a_26_16# xor2_4/Y 0.08905f
+C425 xor2_1/a_3_16# xor2_1/B 0.0115f
+C426 xnor2_0/a_3_16# xnor2_0/B 0.01848f
+C427 aoi21_0/a_15_16# oai21_3/C 0
+C428 oai21_4/a_3_16# oai21_4/C 0.00703f
+C429 inv_2/Y oai21_3/A 0.07272f
+C430 b0 xor2_5/Y 0.00307f
+C431 xor2_4/a_26_16# oai21_0/C 0.03721f
+C432 xor2_6/Y oai21_3/A 0.02321f
+C433 VDD xnor2_0/a_64_80# 0.00113f
+C434 xor2_5/a_3_16# xor2_5/a_42_80# 0
+C435 aoi21_2/a_3_80# oai21_0/Y 0.06261f
+C436 a0 nor2_2/Y 0.00584f
+C437 xor2_3/Y b0 0.01104f
+C438 GND xor2_3/a_64_16# 0
+C439 xor2_0/a_42_80# xor2_3/Y 0
+C440 xor2_0/a_26_16# c0 0.14622f
+C441 xor2_0/a_3_16# s0 0.30408f
+C442 xor2_0/a_64_80# VDD 0.00113f
+C443 xor2_2/B inv_0/Y 0.15161f
+C444 GND inv_1/Y 0.01557f
+C445 VDD inv_2/Y 0.22687f
+C446 GND xor2_6/a_64_16# 0
+C447 VDD xor2_6/Y 0.15087f
+C448 xor2_1/a_26_16# xor2_1/a_42_16# 0
+C449 xor2_1/a_3_16# xor2_1/a_64_16# 0
+C450 xnor2_0/a_3_16# xnor2_0/a_64_16# 0
+C451 oai21_0/Y xnor2_0/B 0.01946f
+C452 nor2_1/Y nand2_1/a_15_16# 0.00425f
+C453 nor2_2/Y oai21_0/Y 0
+C454 nor2_0/Y oai21_0/C 0
+C455 oai21_4/C xnor2_0/B 0.01102f
+C456 c0 oai21_0/Y 0.01839f
+C457 VDD xnor2_0/a_26_16# 0.36822f
+C458 GND oai21_2/C 0.02913f
+C459 xor2_2/B s3 0.00241f
+C460 xor2_3/Y xor2_3/a_64_16# 0
+C461 nand2_4/a_15_16# inv_1/A 0
+C462 oai21_4/C c0 0.01435f
+C463 xor2_0/a_26_16# xor2_0/a_64_16# 0
+C464 xor2_0/a_3_16# VDD 0.16677f
+C465 nor2_0/Y oai21_1/Y 0.02699f
+C466 xor2_2/a_42_80# xnor2_0/B 0.00538f
+C467 GND oai21_1/C 0.02485f
+C468 xor2_4/Y xor2_4/a_64_80# 0.00114f
+C469 GND xor2_2/a_3_16# 0.11106f
+C470 xor2_1/a_3_16# xor2_1/a_42_80# 0
+C471 oai21_3/A oai21_1/Y 0
+C472 oai21_2/C xor2_5/Y 0.18449f
+C473 xnor2_0/a_3_16# xnor2_0/a_42_80# 0
+C474 inv_0/Y oai21_0/Y 0.55646f
+C475 nor2_2/Y nor2_3/Y 0.02126f
+C476 xor2_3/a_42_80# xor2_5/Y 0.0054f
+C477 GND oai21_0/a_3_16# 0.02946f
+C478 c0 nor2_3/Y 0.00111f
+C479 xor2_6/Y inv_2/Y 0.01315f
+C480 xor2_3/Y oai21_2/C 0.03429f
+C481 VDD oai21_0/C 0.45385f
+C482 oai21_4/C inv_0/Y 0.01168f
+C483 a0 b0 0.04889f
+C484 xor2_2/a_64_16# s3 0
+C485 xor2_3/Y xor2_3/a_42_80# 0.00113f
+C486 VDD xor2_3/a_64_80# 0.00113f
+C487 nor2_2/Y inv_1/A 0.01024f
+C488 nor2_0/Y nor2_5/Y 0.00281f
+C489 c0 inv_1/A 0.00111f
+C490 VDD oai21_1/Y 0.03378f
+C491 a1 b1 0.04994f
+C492 c4 oai21_4/A 0.02628f
+C493 VDD xor2_6/a_64_80# 0.00113f
+C494 xor2_4/Y xor2_4/a_3_16# 0.30623f
+C495 VDD xor2_2/a_26_16# 0.36748f
+C496 GND xor2_1/B 0.01036f
+C497 oai21_3/A nor2_5/Y 0.26912f
+C498 inv_0/Y nor2_3/Y 0.00113f
+C499 nor2_0/a_15_80# nor2_3/Y 0.00971f
+C500 xor2_3/Y oai21_0/a_3_16# 0.01544f
+C501 inv_2/A a2 0.00584f
+C502 a3 b3 0.04889f
+C503 xor2_2/a_64_80# xor2_2/B 0.0081f
+C504 xor2_2/a_42_80# s3 0.00113f
+C505 xor2_2/a_42_16# xor2_6/Y 0
+C506 VDD xor2_3/a_3_16# 0.16677f
+C507 oai21_3/C GND 0.00257f
+C508 inv_0/Y inv_1/A 0.00113f
+C509 inv_2/Y oai21_0/C 0
+C510 xor2_5/a_3_16# nor2_3/Y 0.30948f
+C511 c0 oai21_1/a_3_16# 0.00912f
+C512 xor2_1/B xor2_5/Y 0.00161f
+C513 VDD nor2_5/Y 0.16015f
+C514 nor2_0/Y inv_2/A 0.00113f
+C515 c0 nor2_1/Y 0.03781f
+C516 xor2_4/Y nor2_2/Y 0.00206f
+C517 VDD xor2_6/a_3_16# 0.16696f
+C518 c0 xor2_4/Y 0
+C519 VDD s1 0.01095f
+C520 GND xor2_1/a_64_16# 0
+C521 inv_2/Y oai21_1/Y 0.03073f
+C522 xor2_6/Y oai21_1/Y 0.01169f
+C523 xor2_2/B oai21_1/C 0
+C524 a0 oai21_2/C 0.06692f
+C525 xor2_6/Y xor2_6/a_64_80# 0.00113f
+C526 xor2_3/a_26_16# b0 0.14738f
+C527 xor2_2/a_26_16# xor2_6/Y 0.09158f
+C528 xor2_2/a_3_16# xor2_2/B 0.0116f
+C529 inv_0/Y oai21_1/a_3_16# 0.00589f
+C530 inv_1/Y oai21_0/Y 0.01687f
+C531 nor2_1/Y inv_0/Y 0.03338f
+C532 xor2_4/a_26_16# b1 0.14738f
+C533 VDD inv_2/A 0.12292f
+C534 xor2_0/a_64_16# xor2_4/Y 0
+C535 inv_2/Y nor2_5/Y 0.00263f
+C536 oai21_2/C oai21_0/Y 0.62461f
+C537 a3 oai21_1/C 0.06519f
+C538 xor2_6/Y nor2_5/Y 0.01063f
+C539 xor2_3/a_42_16# oai21_2/C 0.00218f
+C540 oai21_4/C oai21_2/C 0
+C541 xor2_6/a_26_16# b3 0.14738f
+C542 GND oai21_4/A 0.03922f
+C543 xor2_6/Y xor2_6/a_3_16# 0.31407f
+C544 xor2_3/a_26_16# xor2_3/a_64_16# 0
+C545 xor2_1/B xor2_2/B 0
+C546 xor2_2/a_26_16# xor2_2/a_42_16# 0
+C547 xor2_2/a_3_16# xor2_2/a_64_16# 0
+C548 aoi21_0/a_15_16# nor2_0/Y 0.00628f
+C549 oai21_0/C oai21_1/Y 0
+C550 oai21_0/Y oai21_1/C 0.00223f
+C551 inv_1/Y nor2_3/Y 0.00207f
+C552 xor2_1/B xnor2_0/a_3_16# 0
+C553 oai21_4/C oai21_1/C 0.00689f
+C554 xor2_4/a_26_16# xor2_4/a_64_16# 0
+C555 xor2_4/Y b0 0.01447f
+C556 GND a1 0.00684f
+C557 oai21_3/C xor2_2/B 0.06605f
+C558 VDD xor2_1/a_64_80# 0.00113f
+C559 nor2_3/Y oai21_2/C 0.00613f
+C560 oai21_0/a_3_16# oai21_0/Y 0.07047f
+C561 inv_1/Y inv_1/A 0.06985f
+C562 xor2_3/a_26_16# oai21_2/C 0.04201f
+C563 inv_2/A inv_2/Y 0.06728f
+C564 aoi21_1/a_15_16# oai21_0/Y 0
+C565 xor2_6/a_26_16# xor2_6/a_64_16# 0
+C566 xor2_2/a_3_16# xor2_2/a_42_80# 0
+C567 nor2_3/Y oai21_1/C 0.02089f
+C568 oai21_0/C nor2_5/Y 0
+C569 oai21_2/C inv_1/A 0.00495f
+C570 aoi21_1/a_15_16# oai21_4/C 0
+C571 nor2_2/Y oai21_2/a_15_80# 0.0085f
+C572 a1 xor2_5/Y 0.00225f
+C573 xor2_1/B oai21_0/Y 0.01075f
+C574 VDD b1 0.19007f
+C575 GND xor2_4/a_42_16# 0
+C576 inv_1/A oai21_1/C 0.02182f
+C577 nor2_5/Y oai21_1/Y 0.02411f
+C578 oai21_4/C xor2_1/B 0.01102f
+C579 VDD xor2_1/a_3_16# 0.28481f
+C580 oai21_0/a_3_16# nor2_3/Y 0.00503f
+C581 xor2_6/a_26_16# oai21_1/C 0.03721f
+C582 nor2_1/Y inv_1/Y 0.47134f
+C583 c0 nand2_1/a_15_16# 0.00625f
+C584 aoi21_1/a_3_80# oai21_2/C 0.0123f
+C585 oai21_3/C oai21_0/Y 0.10975f
+C586 xor2_1/B xor2_2/a_42_80# 0.00109f
+C587 oai21_2/C oai21_1/a_3_16# 0
+C588 oai21_0/C oai21_1/a_15_80# 0
+C589 oai21_3/C oai21_4/C 0
+C590 c4 VDD 0.01058f
+C591 inv_2/A oai21_0/C 0.03112f
+C592 nor2_1/Y oai21_2/C 0.02339f
+C593 xor2_2/B oai21_4/A 0.01106f
+C594 aoi21_1/a_3_80# oai21_1/C 0.01108f
+C595 xor2_4/Y oai21_2/C 0.02428f
+C596 a2 b2 0.05017f
+C597 aoi21_0/a_15_16# inv_2/Y 0.00425f
+C598 xor2_4/Y xor2_3/a_42_80# 0.00109f
+C599 GND xor2_4/a_26_16# 0.18625f
+C600 oai21_1/a_3_16# oai21_1/C 0.00342f
+C601 inv_2/A oai21_1/Y 0
+C602 inv_0/Y nand2_1/a_15_16# 0.00234f
+C603 nor2_1/Y oai21_1/C 0.00441f
+C604 oai21_3/C nor2_3/Y 0.02737f
+C605 GND a2 0.00684f
+C606 xor2_4/a_26_16# xor2_5/Y 0.00206f
+C607 oai21_3/C inv_1/A 0.02779f
+C608 aoi21_2/a_3_80# xnor2_0/B 0.06435f
+C609 nor2_2/Y xor2_4/a_3_16# 0.30948f
+C610 aoi21_1/a_15_16# nor2_1/Y 0.00425f
+C611 VDD xor2_4/a_42_80# 0.00113f
+C612 GND nor2_0/Y 0.09551f
+C613 oai21_1/a_15_80# nor2_5/Y 0.00775f
+C614 c0 aoi21_2/a_3_80# 0.09205f
+C615 oai21_4/A oai21_0/Y 0.01685f
+C616 inv_2/A nor2_5/Y 0.02128f
+C617 a2 xor2_5/Y 0.11983f
+C618 inv_2/A xor2_6/a_3_16# 0.30948f
+C619 GND oai21_3/A 0.07616f
+C620 aoi21_0/a_3_80# oai21_0/Y 0.09232f
+C621 VDD b2 0.19006f
+C622 GND xor2_5/a_42_16# 0
+C623 oai21_4/a_3_16# inv_0/Y 0.01899f
+C624 xor2_4/Y xor2_1/B 0.01198f
+C625 oai21_0/Y oai21_2/a_3_16# 0.01142f
+C626 xor2_5/Y s2 0.11327f
+C627 oai21_3/C aoi21_1/a_3_80# 0
+C628 b1 oai21_0/C 0.08123f
+C629 s0 xor2_5/Y 0
+C630 xor2_5/a_26_16# b2 0.14738f
+C631 c0 xnor2_0/B 0.11435f
+C632 c0 nor2_2/Y 0.00111f
+C633 oai21_3/C nor2_1/Y 0
+C634 xor2_3/Y s0 0.11327f
+C635 nor2_1/a_15_80# nor2_5/Y 0.00775f
+C636 xor2_5/a_42_16# xor2_5/Y 0
+C637 GND oai21_3/a_3_16# 0.02946f
+C638 aoi21_0/a_3_80# nor2_3/Y 0.00918f
+C639 GND xor2_5/a_26_16# 0.18625f
+C640 xor2_1/a_64_80# s1 0.00113f
+C641 oai21_4/A inv_1/A 0.00422f
+C642 xnor2_0/a_64_16# xnor2_0/B 0
+C643 xnor2_0/a_42_16# s2 0
+C644 inv_0/Y xnor2_0/B 0.01155f
+C645 a1 nor2_3/Y 0.00584f
+C646 nor2_2/Y inv_0/Y 0.00113f
+C647 aoi21_0/a_3_80# inv_1/A 0.00919f
+C648 xor2_5/a_26_16# xor2_5/a_64_16# 0
+C649 VDD xor2_5/Y 0.17313f
+C650 c0 inv_0/Y 0.10172f
+C651 nor2_0/a_15_80# nor2_2/Y 0.0043f
+C652 oai21_2/a_15_80# oai21_1/C 0.00628f
+C653 VDD xor2_3/Y 0.15021f
+C654 xor2_0/a_42_16# s0 0
+C655 xor2_5/a_26_16# xor2_5/Y 0.00928f
+C656 s3 xnor2_0/B 0.0024f
+C657 c0 nand2_0/a_15_16# 0.00625f
+C658 nor2_1/a_15_80# inv_2/A 0.0043f
+C659 GND inv_2/Y 0.05709f
+C660 VDD xor2_5/a_42_80# 0.00113f
+C661 GND xor2_6/Y 0.01549f
+C662 xor2_1/a_26_16# xor2_1/B 0.14708f
+C663 xor2_1/a_3_16# s1 0.30408f
+C664 xnor2_0/a_42_80# xnor2_0/B 0.0054f
+C665 xnor2_0/a_3_16# s2 0.30408f
+C666 xnor2_0/a_64_80# xor2_5/Y 0
+C667 nor2_1/Y oai21_4/A 0.07272f
+C668 xor2_2/B oai21_3/A 0.02025f
+C669 GND xnor2_0/a_26_16# 0.15758f
+C670 b0 nor2_2/Y 0.07691f
+C671 xor2_0/a_3_16# GND 0.05214f
+C672 xor2_0/a_26_16# s0 0.00777f
+C673 xor2_0/a_64_80# xor2_3/Y 0
+C674 inv_0/Y nand2_0/a_15_16# 0.00234f
+C675 xor2_4/Y a1 0.14344f
+C676 VDD xor2_2/B 0.13986f
+C677 GND xor2_2/a_42_16# 0
+C678 xor2_1/a_26_16# xor2_1/a_64_16# 0
+C679 xnor2_0/a_26_16# xor2_5/Y 0.01819f
+C680 xor2_2/B oai21_3/a_3_16# 0.0873f
+C681 nor2_0/Y oai21_0/Y 0.05169f
+C682 xor2_0/a_3_16# xor2_5/Y 0.01777f
+C683 VDD xnor2_0/a_3_16# 0.28481f
+C684 GND oai21_0/C 0.02485f
+C685 oai21_4/C nor2_0/Y 0.01294f
+C686 VDD a0 0.1884f
+C687 xor2_0/a_3_16# xor2_3/Y 0.32995f
+C688 xor2_0/a_26_16# VDD 0.36748f
+C689 oai21_3/A oai21_0/Y 0.02103f
+C690 nand2_2/a_15_16# oai21_2/C 0.00294f
+C691 xor2_2/a_64_80# xnor2_0/B 0.00807f
+C692 aoi21_2/a_3_80# oai21_1/C 0.01108f
+C693 GND oai21_1/Y 0.03454f
+C694 c0 inv_1/Y 0.02255f
+C695 oai21_4/C oai21_3/A 0.00689f
+C696 VDD a3 0.18847f
+C697 xor2_4/Y xor2_4/a_42_16# 0
+C698 GND xor2_2/a_26_16# 0.18625f
+C699 oai21_0/C xor2_5/Y 0.00304f
+C700 a2 inv_1/A 0.06519f
+C701 xor2_3/a_64_80# xor2_5/Y 0.0081f
+C702 nor2_2/Y oai21_2/C 0.10161f
+C703 nor2_0/Y nor2_3/Y 0.00917f
+C704 c0 oai21_2/C 0.01219f
+C705 oai21_4/a_15_80# nor2_5/Y 0
+C706 VDD oai21_0/Y 0.07279f
+C707 xor2_6/Y xor2_2/B 0.02296f
+C708 xor2_3/Y xor2_3/a_64_80# 0.00113f
+C709 GND xor2_3/a_3_16# 0.05214f
+C710 xnor2_0/B oai21_1/C 0.00481f
+C711 oai21_4/C VDD 0.07435f
+C712 nor2_2/Y oai21_1/C 0.01063f
+C713 inv_0/Y inv_1/Y 0.02045f
+C714 nor2_0/Y inv_1/A 0.00167f
+C715 xor2_2/a_3_16# xnor2_0/B 0.0441f
+C716 c0 oai21_1/C 0.00111f
+C717 GND nor2_5/Y 0.00757f
+C718 GND xor2_6/a_3_16# 0.05214f
+C719 xor2_4/Y xor2_4/a_26_16# 0.00927f
+C720 VDD xor2_2/a_42_80# 0.00113f
+C721 oai21_3/A inv_1/A 0.09776f
+C722 xnor2_0/a_26_16# xnor2_0/a_3_16# 0.01803f
+C723 inv_0/Y oai21_2/C 0.01344f
+C724 xor2_3/a_3_16# xor2_5/Y 0.00207f
+C725 c0 oai21_0/a_3_16# 0.00998f
+C726 inv_2/A b2 0.07691f
+C727 VDD nor2_3/Y 0.12759f
+C728 xor2_6/Y a3 0.13408f
+C729 xor2_2/a_64_80# s3 0.00113f
+C730 VDD xor2_3/a_26_16# 0.36748f
+C731 xor2_3/Y xor2_3/a_3_16# 0.31407f
+C732 aoi21_1/a_15_16# c0 0.00625f
+C733 oai21_3/C aoi21_2/a_3_80# 0
+C734 xor2_0/a_3_16# xor2_0/a_26_16# 0.01717f
+C735 inv_0/Y oai21_1/C 0.00226f
+C736 inv_2/Y oai21_0/Y 0.02766f
+C737 nand2_1/a_15_16# oai21_4/A 0
+C738 nor2_0/Y oai21_1/a_3_16# 0.10478f
+C739 oai21_3/a_3_16# 0 0.51697f ; **FLOATING
+C740 oai21_1/Y 0 1.01722f
+C741 oai21_1/C 0 1.43661f
+C742 inv_1/A 0 1.96839f
+C743 nor2_5/Y 0 1.87732f
+C744 oai21_1/a_3_16# 0 0.51697f ; **FLOATING
+C745 oai21_2/a_3_16# 0 0.51697f ; **FLOATING
+C746 s2 0 0.31949f
+C747 xnor2_0/B 0 2.09498f
+C748 xor2_5/Y 0 1.87012f
+C749 xnor2_0/a_3_16# 0 0.84514f ; **FLOATING
+C750 xnor2_0/a_26_16# 0 0.48546f ; **FLOATING
+C751 oai21_0/Y 0 1.91912f
+C752 oai21_0/C 0 1.48731f
+C753 oai21_2/C 0 2.00868f
+C754 nor2_3/Y 0 1.83361f
+C755 oai21_0/a_3_16# 0 0.51697f ; **FLOATING
+C756 oai21_4/A 0 1.46094f
+C757 oai21_3/A 0 1.37614f
+C758 inv_2/Y 0 1.46322f
+C759 inv_1/Y 0 0.87584f
+C760 inv_0/Y 0 1.96686f
+C761 b2 0 2.17526f
+C762 a2 0 2.19438f
+C763 xor2_5/a_26_16# 0 0.99532f ; **FLOATING
+C764 xor2_5/a_3_16# 0 0.84867f ; **FLOATING
+C765 b3 0 2.17621f
+C766 a3 0 2.19419f
+C767 xor2_6/a_26_16# 0 0.99532f ; **FLOATING
+C768 xor2_6/a_3_16# 0 0.84867f ; **FLOATING
+C769 nor2_1/Y 0 1.866f
+C770 inv_2/A 0 2.02999f
+C771 b1 0 2.17527f
+C772 a1 0 2.18291f
+C773 xor2_4/a_26_16# 0 0.99532f ; **FLOATING
+C774 xor2_4/a_3_16# 0 0.84867f ; **FLOATING
+C775 nor2_0/Y 0 2.38757f
+C776 nor2_2/Y 0 1.8198f
+C777 b0 0 2.17621f
+C778 a0 0 2.14865f
+C779 xor2_3/a_26_16# 0 0.99532f ; **FLOATING
+C780 xor2_3/a_3_16# 0 0.84867f ; **FLOATING
+C781 s3 0 0.31949f
+C782 xor2_2/B 0 1.69141f
+C783 xor2_6/Y 0 1.37888f
+C784 xor2_2/a_26_16# 0 0.99532f ; **FLOATING
+C785 xor2_2/a_3_16# 0 0.84867f ; **FLOATING
+C786 s1 0 0.31949f
+C787 xor2_1/B 0 1.56014f
+C788 xor2_4/Y 0 1.84727f
+C789 xor2_1/a_26_16# 0 0.99532f ; **FLOATING
+C790 xor2_1/a_3_16# 0 0.84867f ; **FLOATING
+C791 aoi21_2/a_3_80# 0 0.58249f ; **FLOATING
+C792 GND 0 12.51144f
+C793 s0 0 0.31949f
+C794 c0 0 2.15838f
+C795 xor2_3/Y 0 1.37888f
+C796 VDD 0 0.15658p
+C797 xor2_0/a_26_16# 0 0.99532f ; **FLOATING
+C798 xor2_0/a_3_16# 0 0.84867f ; **FLOATING
+C799 oai21_4/C 0 1.2119f
+C800 aoi21_1/a_3_80# 0 0.58249f ; **FLOATING
+C801 oai21_3/C 0 1.08664f
+C802 aoi21_0/a_3_80# 0 0.58249f ; **FLOATING
+C803 c4 0 0.42074f
+C804 oai21_4/a_3_16# 0 0.51697f ; **FLOATING
+.ends

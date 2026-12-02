@@ -1,0 +1,104 @@
+* Part II Q4(b): power over 10 clock cycles, T = 1314 ps, seed 1, extracted layout
+* base = baseline ADDER8, m0 = SIMD mode 0, m1 = SIMD mode 1, n0 = SIMD mode 0 with cout0 unloaded
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Logic_Gates/cells.cir
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Pre_layout/cla.cir
+.include ../Pre_layout/simd.cir
+.include simd8_ext.cir
+.include adder8_ext.cir
+VL VL 0 1.8
+Vlo lo 0 0
+Vhi hi 0 1.8
+Va0 a0 0 PWL(0 0.0 2628p 0.0 2678p 1.8 3942p 1.8 3992p 0.0 5256p 0.0 5306p 1.8 6570p 1.8
++ 6620p 0.0 9198p 0.0 9248p 1.8 11826p 1.8 11876p 0.0 13140p 0.0 13190p 1.8)
+Va1 a1 0 PWL(0 0.0 5256p 0.0 5306p 1.8 6570p 1.8 6620p 0.0 9198p 0.0 9248p 1.8 13140p 1.8
++ 13190p 0.0)
+Va2 a2 0 PWL(0 1.8 2628p 1.8 2678p 0.0 5256p 0.0 5306p 1.8 9198p 1.8 9248p 0.0 11826p 0.0
++ 11876p 1.8)
+Va3 a3 0 PWL(0 0.0 1314p 0.0 1364p 1.8 2628p 1.8 2678p 0.0 9198p 0.0 9248p 1.8 10512p 1.8
++ 10562p 0.0 11826p 0.0 11876p 1.8)
+Va4 a4 0 PWL(0 0.0 1314p 0.0 1364p 1.8 5256p 1.8 5306p 0.0 7884p 0.0 7934p 1.8 9198p 1.8
++ 9248p 0.0 13140p 0.0 13190p 1.8)
+Va5 a5 0 PWL(0 0.0 1314p 0.0 1364p 1.8 5256p 1.8 5306p 0.0 6570p 0.0 6620p 1.8 9198p 1.8
++ 9248p 0.0 13140p 0.0 13190p 1.8)
+Va6 a6 0 PWL(0 1.8 1314p 1.8 1364p 0.0 2628p 0.0 2678p 1.8 3942p 1.8 3992p 0.0 5256p 0.0
++ 5306p 1.8 7884p 1.8 7934p 0.0 10512p 0.0 10562p 1.8 11826p 1.8 11876p 0.0 13140p 0.0
++ 13190p 1.8)
+Va7 a7 0 PWL(0 0.0 2628p 0.0 2678p 1.8 3942p 1.8 3992p 0.0 5256p 0.0 5306p 1.8 7884p 1.8
++ 7934p 0.0 10512p 0.0 10562p 1.8 11826p 1.8 11876p 0.0 13140p 0.0 13190p 1.8)
+Vb0 b0 0 PWL(0 0.0 1314p 0.0 1364p 1.8 2628p 1.8 2678p 0.0 3942p 0.0 3992p 1.8 6570p 1.8
++ 6620p 0.0 9198p 0.0 9248p 1.8 10512p 1.8 10562p 0.0 11826p 0.0 11876p 1.8)
+Vb1 b1 0 PWL(0 0.0 2628p 0.0 2678p 1.8 3942p 1.8 3992p 0.0 7884p 0.0 7934p 1.8 9198p 1.8
++ 9248p 0.0 10512p 0.0 10562p 1.8 11826p 1.8 11876p 0.0 13140p 0.0 13190p 1.8)
+Vb2 b2 0 PWL(0 0.0 1314p 0.0 1364p 1.8 2628p 1.8 2678p 0.0 5256p 0.0 5306p 1.8 6570p 1.8
++ 6620p 0.0 9198p 0.0 9248p 1.8 11826p 1.8 11876p 0.0 13140p 0.0 13190p 1.8)
+Vb3 b3 0 PWL(0 0.0 1314p 0.0 1364p 1.8 2628p 1.8 2678p 0.0 3942p 0.0 3992p 1.8 7884p 1.8
++ 7934p 0.0 9198p 0.0 9248p 1.8 11826p 1.8 11876p 0.0)
+Vb4 b4 0 PWL(0 0.0 1314p 0.0 1364p 1.8 2628p 1.8 2678p 0.0 3942p 0.0 3992p 1.8 6570p 1.8
++ 6620p 0.0 11826p 0.0 11876p 1.8)
+Vb5 b5 0 PWL(0 1.8 2628p 1.8 2678p 0.0 3942p 0.0 3992p 1.8 5256p 1.8 5306p 0.0 7884p 0.0
++ 7934p 1.8 9198p 1.8 9248p 0.0 10512p 0.0 10562p 1.8)
+Vb6 b6 0 PWL(0 0.0 1314p 0.0 1364p 1.8 6570p 1.8 6620p 0.0 10512p 0.0 10562p 1.8)
+Vb7 b7 0 PWL(0 0.0 1314p 0.0 1364p 1.8 9198p 1.8 9248p 0.0)
+Vcin cin 0 PWL(0 1.8 2628p 1.8 2678p 0.0 10512p 0.0 10562p 1.8)
+XDbase a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0_base s1_base s2_base s3_base s4_base s5_base s6_base s7_base c1_base Vbase 0 ADDER8_EXT
+Vbase Vbase 0 1.8
+XLbase0 s0_base l0base VL 0 LOADINV
+XLbase1 s1_base l1base VL 0 LOADINV
+XLbase2 s2_base l2base VL 0 LOADINV
+XLbase3 s3_base l3base VL 0 LOADINV
+XLbase4 s4_base l4base VL 0 LOADINV
+XLbase5 s5_base l5base VL 0 LOADINV
+XLbase6 s6_base l6base VL 0 LOADINV
+XLbase7 s7_base l7base VL 0 LOADINV
+XLbasec c1_base lcbase VL 0 LOADINV
+XDm0 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin lo s0_m0 s1_m0 s2_m0 s3_m0 s4_m0 s5_m0 s6_m0 s7_m0 c0_m0 c1_m0 Vm0 0 SIMD8_EXT
+Vm0 Vm0 0 1.8
+XLm00 s0_m0 l0m0 VL 0 LOADINV
+XLm01 s1_m0 l1m0 VL 0 LOADINV
+XLm02 s2_m0 l2m0 VL 0 LOADINV
+XLm03 s3_m0 l3m0 VL 0 LOADINV
+XLm04 s4_m0 l4m0 VL 0 LOADINV
+XLm05 s5_m0 l5m0 VL 0 LOADINV
+XLm06 s6_m0 l6m0 VL 0 LOADINV
+XLm07 s7_m0 l7m0 VL 0 LOADINV
+XLm0c c1_m0 lcm0 VL 0 LOADINV
+XLm0z c0_m0 lzm0 VL 0 LOADINV
+XDm1 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin hi s0_m1 s1_m1 s2_m1 s3_m1 s4_m1 s5_m1 s6_m1 s7_m1 c0_m1 c1_m1 Vm1 0 SIMD8_EXT
+Vm1 Vm1 0 1.8
+XLm10 s0_m1 l0m1 VL 0 LOADINV
+XLm11 s1_m1 l1m1 VL 0 LOADINV
+XLm12 s2_m1 l2m1 VL 0 LOADINV
+XLm13 s3_m1 l3m1 VL 0 LOADINV
+XLm14 s4_m1 l4m1 VL 0 LOADINV
+XLm15 s5_m1 l5m1 VL 0 LOADINV
+XLm16 s6_m1 l6m1 VL 0 LOADINV
+XLm17 s7_m1 l7m1 VL 0 LOADINV
+XLm1c c1_m1 lcm1 VL 0 LOADINV
+XLm1z c0_m1 lzm1 VL 0 LOADINV
+XDn0 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin lo s0_n0 s1_n0 s2_n0 s3_n0 s4_n0 s5_n0 s6_n0 s7_n0 c0_n0 c1_n0 Vn0 0 SIMD8_EXT
+Vn0 Vn0 0 1.8
+XLn00 s0_n0 l0n0 VL 0 LOADINV
+XLn01 s1_n0 l1n0 VL 0 LOADINV
+XLn02 s2_n0 l2n0 VL 0 LOADINV
+XLn03 s3_n0 l3n0 VL 0 LOADINV
+XLn04 s4_n0 l4n0 VL 0 LOADINV
+XLn05 s5_n0 l5n0 VL 0 LOADINV
+XLn06 s6_n0 l6n0 VL 0 LOADINV
+XLn07 s7_n0 l7n0 VL 0 LOADINV
+XLn0c c1_n0 lcn0 VL 0 LOADINV
+.tran 2p 14454p
+.meas tran i_base AVG i(Vbase) FROM=1314p TO=14454p
+.meas tran i_m0 AVG i(Vm0) FROM=1314p TO=14454p
+.meas tran i_m1 AVG i(Vm1) FROM=1314p TO=14454p
+.meas tran i_n0 AVG i(Vn0) FROM=1314p TO=14454p
+* one clock period = T; the plot shows the supply current of each design
+.control
+run
+let ibase=-1000*i(Vbase)
+let imode0=-1000*i(Vm0)
+let imode1=-1000*i(Vm1)
+set curplottitle=kushwanth_lanka-2025102072-P2-Q4b-supply-current
+plot ibase+40 imode0+20 imode1 ylabel mA
+.endc
+.end

@@ -1,0 +1,8 @@
+Time resolution is 1 ps
+--------------------------------------------------------------
+ simd_adder8_reg : 4112 vectors checked, 4112 passed, 0 failed
+ Largest delay from a rising clock edge to a sum/cout0/cout1 change: 0.000 ns
+ Largest delay from a rising clock edge to a cin1 change (gating cell): 0.000 ns
+ RESULT: ALL TESTS PASSED
+--------------------------------------------------------------
+$finish called at time : 164720 ns : File "C:/Users/nbhar/kushwanth/part3_for_vivado/part3/post_layout/tb_post_simd8.v" Line 180

@@ -1,0 +1,181 @@
+magic
+tech scmos
+timestamp 1793477343
+<< nwell >>
+rect -3 74 751 140
+<< metal1 >>
+rect 0 128 748 136
+rect 0 0 748 8
+<< metal3 >>
+rect 15 57 20 83
+rect 57 69 62 74
+rect 30 49 35 66
+rect 105 59 110 66
+rect 123 57 128 64
+rect 152 59 157 66
+rect 170 57 175 64
+rect 202 57 207 83
+rect 244 69 249 74
+rect 217 49 222 66
+rect 292 59 297 66
+rect 310 57 315 64
+rect 339 59 344 66
+rect 357 57 362 64
+rect 389 57 394 83
+rect 431 69 436 74
+rect 404 49 409 66
+rect 479 59 484 66
+rect 497 57 502 64
+rect 526 59 531 66
+rect 544 57 549 64
+rect 576 57 581 83
+rect 618 69 623 74
+rect 591 49 596 66
+rect 666 59 671 66
+rect 684 57 689 64
+rect 713 59 718 66
+rect 731 57 736 64
+rect 132 41 137 46
+rect 179 41 184 46
+rect 319 41 324 46
+rect 366 41 371 46
+rect 506 41 511 46
+rect 553 41 558 46
+rect 693 41 698 46
+rect 740 41 745 46
+<< m4contact >>
+rect 15 52 20 57
+rect 30 66 35 71
+rect 105 66 110 71
+rect 152 66 157 71
+rect 123 52 128 57
+rect 170 52 175 57
+rect 202 52 207 57
+rect 217 66 222 71
+rect 292 66 297 71
+rect 339 66 344 71
+rect 310 52 315 57
+rect 357 52 362 57
+rect 389 52 394 57
+rect 404 66 409 71
+rect 479 66 484 71
+rect 526 66 531 71
+rect 497 52 502 57
+rect 544 52 549 57
+rect 576 52 581 57
+rect 591 66 596 71
+rect 666 66 671 71
+rect 713 66 718 71
+rect 684 52 689 57
+rect 731 52 736 57
+<< metal4 >>
+rect 35 66 105 71
+rect 110 66 152 71
+rect 222 66 292 71
+rect 297 66 339 71
+rect 409 66 479 71
+rect 484 66 526 71
+rect 596 66 666 71
+rect 671 66 713 71
+rect 20 52 123 57
+rect 128 52 170 57
+rect 207 52 310 57
+rect 315 52 357 57
+rect 394 52 497 57
+rect 502 52 544 57
+rect 581 52 684 57
+rect 689 52 731 57
+use nand2  nand2_0 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 93 0 1 0
+box -3 0 50 140
+use nand2  nand2_1 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 280 0 1 0
+box -3 0 50 140
+use nand2  nand2_2 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 467 0 1 0
+box -3 0 50 140
+use nand2  nand2_3 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 654 0 1 0
+box -3 0 50 140
+use nor2  nor2_0 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 140 0 1 0
+box -3 0 50 140
+use nor2  nor2_1 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 327 0 1 0
+box -3 0 50 140
+use nor2  nor2_2 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 514 0 1 0
+box -3 0 50 140
+use nor2  nor2_3 ../Logic_Gates
+timestamp 1793474836
+transform 1 0 701 0 1 0
+box -3 0 50 140
+use xor2  xor2_0 ../Logic_Gates
+timestamp 1793474835
+transform 1 0 0 0 1 0
+box -3 0 96 140
+use xor2  xor2_1 ../Logic_Gates
+timestamp 1793474835
+transform 1 0 187 0 1 0
+box -3 0 96 140
+use xor2  xor2_2 ../Logic_Gates
+timestamp 1793474835
+transform 1 0 374 0 1 0
+box -3 0 96 140
+use xor2  xor2_3 ../Logic_Gates
+timestamp 1793474835
+transform 1 0 561 0 1 0
+box -3 0 96 140
+<< labels >>
+rlabel metal3 32 51 32 51 0 a0
+port 1 nsew
+rlabel metal3 219 51 219 51 0 a1
+port 2 nsew
+rlabel metal3 406 51 406 51 0 a2
+port 3 nsew
+rlabel metal3 593 51 593 51 0 a3
+port 4 nsew
+rlabel metal3 17 80 17 80 0 b0
+port 5 nsew
+rlabel metal3 204 80 204 80 0 b1
+port 6 nsew
+rlabel metal3 391 80 391 80 0 b2
+port 7 nsew
+rlabel metal3 578 80 578 80 0 b3
+port 8 nsew
+rlabel metal3 59 71 59 71 0 p0
+port 9 nsew
+rlabel metal3 246 71 246 71 0 p1
+port 10 nsew
+rlabel metal3 433 71 433 71 0 p2
+port 11 nsew
+rlabel metal3 620 71 620 71 0 p3
+port 12 nsew
+rlabel metal3 134 43 134 43 0 gb0
+port 13 nsew
+rlabel metal3 321 43 321 43 0 gb1
+port 14 nsew
+rlabel metal3 508 43 508 43 0 gb2
+port 15 nsew
+rlabel metal3 695 43 695 43 0 gb3
+port 16 nsew
+rlabel metal3 181 43 181 43 0 tb0
+port 17 nsew
+rlabel metal3 368 43 368 43 0 tb1
+port 18 nsew
+rlabel metal3 555 43 555 43 0 tb2
+port 19 nsew
+rlabel metal3 742 43 742 43 0 tb3
+port 20 nsew
+rlabel metal1 2 132 2 132 0 VDD
+port 21 nsew
+rlabel metal1 2 4 2 4 0 GND
+port 22 nsew
+<< end >>

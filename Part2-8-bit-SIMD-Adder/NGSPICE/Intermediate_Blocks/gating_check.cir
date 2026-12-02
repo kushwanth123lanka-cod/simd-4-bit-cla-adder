@@ -1,0 +1,31 @@
+* Part II Q2: carry-gating cell, schematic vs extracted layout. cin1 = c4 AND (NOT simd).
+* The output drives one Part I adder's Cin (CLA_ADDER4 with its inputs tied), as in the real circuit.
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Logic_Gates/cells.cir
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Pre_layout/cla.cir
+.include ../Pre_layout/simd.cir
+.include gating_ext.cir
+Vdd VDD gnd 1.8
+Va a gnd 1.8
+Vz z gnd 0
+VC c4 gnd PULSE(0 1.8 0.5n 50p 50p 0.95n 2n)
+VM simd gnd PWL(0 0 3.975n 0 4.025n 1.8)
+XS c4 simd ys VDD gnd GATING
+XE c4 simd ye VDD gnd GATING_EXT
+XAS a a a a z z z z ys p0 p1 p2 p3 pc VDD gnd CLA_ADDER4
+XAE a a a a z z z z ye q0 q1 q2 q3 qc VDD gnd CLA_ADDER4
+.tran 2p 8n
+.meas tran sch_lh TRIG v(c4) VAL=0.9 RISE=1 TARG v(ys) VAL=0.9 RISE=1
+.meas tran lay_lh TRIG v(c4) VAL=0.9 RISE=1 TARG v(ye) VAL=0.9 RISE=1
+.meas tran sch_hl TRIG v(c4) VAL=0.9 FALL=1 TARG v(ys) VAL=0.9 FALL=1
+.meas tran lay_hl TRIG v(c4) VAL=0.9 FALL=1 TARG v(ye) VAL=0.9 FALL=1
+.meas tran mode0_high_s FIND v(ys) AT=3.4n
+.meas tran mode0_low_s FIND v(ys) AT=2.4n
+.meas tran mode1_max_s MAX v(ys) FROM=4.8n TO=8n
+.meas tran mode1_max_e MAX v(ye) FROM=4.8n TO=8n
+.control
+run
+set curplottitle=kushwanth_lanka-2025102072-P2-Q2-gating-cell-sch-vs-layout
+plot v(simd)+4 v(c4)+2 v(ys) v(ye)
+.endc
+.end

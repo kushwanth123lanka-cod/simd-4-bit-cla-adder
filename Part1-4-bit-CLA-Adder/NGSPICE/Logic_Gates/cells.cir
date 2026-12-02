@@ -1,0 +1,187 @@
+* Basic static CMOS cell library for the VLSI course project (180 nm, VDD = 1.8 V)
+* Pin order for every cell: inputs..., output, VDD, GND
+* Unit sizing: Wn = 10L (0.9u), Wp = 20L (1.8u), L = 2L (0.18u), where L = lambda = 0.09u
+* Series transistors are widened so each gate's worst-case drive matches the unit inverter.
+* Include this file (cells.cir) after TSMC_180nm.txt.
+* Every cell (except LOADINV) takes a size multiplier S (default 1): all its widths are scaled by S.
+
+.param L=0.18u
+.param Wn=0.9u
+.param Wp=1.8u
+
+* ---------------- Load inverter (fixed by the handout: Wp/Wn = 20/10 lambda, L = 2 lambda) ----------------
+* Every sum output must drive one of these. Kept separate so resizing Wn/Wp never changes the load.
+.subckt LOADINV A Y VDD GND
+Mp Y A VDD VDD CMOSP L=0.18u W=1.8u
++ AS={2.5*1.8u*0.18u} AD={2.5*1.8u*0.18u} PS={5*0.18u+2*1.8u} PD={5*0.18u+2*1.8u}
+Mn Y A GND GND CMOSN L=0.18u W=0.9u
++ AS={2.5*0.9u*0.18u} AD={2.5*0.9u*0.18u} PS={5*0.18u+2*0.9u} PD={5*0.18u+2*0.9u}
+.ends LOADINV
+
+* ---------------- Inverter ----------------
+.subckt INV A Y VDD GND S=1
+Mp Y A VDD VDD CMOSP L={L} W={Wp*S}
++ AS={2.5*Wp*S*L} AD={2.5*Wp*S*L} PS={5*L+2*Wp*S} PD={5*L+2*Wp*S}
+Mn Y A GND GND CMOSN L={L} W={Wn*S}
++ AS={2.5*Wn*S*L} AD={2.5*Wn*S*L} PS={5*L+2*Wn*S} PD={5*L+2*Wn*S}
+.ends INV
+
+* ---------------- 2-input NAND (series NMOS are 2x wide; B is next to the output) ----------------
+.subckt NAND2 A B Y VDD GND S=1
+Mp1 Y A VDD VDD CMOSP L={L} W={Wp*S}
++ AS={2.5*Wp*S*L} AD={2.5*Wp*S*L} PS={5*L+2*Wp*S} PD={5*L+2*Wp*S}
+Mp2 Y B VDD VDD CMOSP L={L} W={Wp*S}
++ AS={2.5*Wp*S*L} AD={2.5*Wp*S*L} PS={5*L+2*Wp*S} PD={5*L+2*Wp*S}
+Mn1 Y B n1 GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn2 n1 A GND GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+.ends NAND2
+
+* ---------------- 2-input NOR (series PMOS are 2x wide) ----------------
+.subckt NOR2 A B Y VDD GND S=1
+Mp1 n1 A VDD VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp2 Y B n1 VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mn1 Y A GND GND CMOSN L={L} W={Wn*S}
++ AS={2.5*Wn*S*L} AD={2.5*Wn*S*L} PS={5*L+2*Wn*S} PD={5*L+2*Wn*S}
+Mn2 Y B GND GND CMOSN L={L} W={Wn*S}
++ AS={2.5*Wn*S*L} AD={2.5*Wn*S*L} PS={5*L+2*Wn*S} PD={5*L+2*Wn*S}
+.ends NOR2
+
+* ---------------- 2-input AND = NAND2 + INV (used for generate g = a.b) ----------------
+.subckt AND2 A B Y VDD GND S=1
+X1 A B nb VDD GND NAND2 S={S}
+X2 nb Y VDD GND INV S={S}
+.ends AND2
+
+* ---------------- 2-input XOR, static complementary (12T incl. input inverters) ----------------
+* Y = A xor B
+* PDN conducts when Y should be 0 (A == B): A.B + A'.B'
+* PUN conducts when Y should be 1 (A != B): A'.B + A.B'
+.subckt XOR2 A B Y VDD GND S=1
+XIa A Ab VDD GND INV S={S}
+XIb B Bb VDD GND INV S={S}
+* PUN (Y high when A xor B): series pairs (A', B) || (A, B')
+Mp1 p1 Ab VDD VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp2 Y  B  p1  VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp3 p2 A  VDD VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp4 Y  Bb p2  VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+* PDN (Y low when A == B): series pairs (A, B) || (A', B')
+Mn1 Y  A  n1  GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn2 n1 B  GND GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn3 Y  Ab n2  GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn4 n2 Bb GND GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+.ends XOR2
+
+* ---------------- Transmission gate ----------------
+* Connects A and B when EN = 1 (ENB = 0). NMOS passes 0 well, PMOS passes 1 well,
+* so together they pass both levels fully.
+.subckt TG A B EN ENB VDD GND S=1
+Mn A EN  B GND CMOSN L={L} W={Wn*S}
++ AS={2.5*Wn*S*L} AD={2.5*Wn*S*L} PS={5*L+2*Wn*S} PD={5*L+2*Wn*S}
+Mp A ENB B VDD CMOSP L={L} W={Wp*S}
++ AS={2.5*Wp*S*L} AD={2.5*Wp*S*L} PS={5*L+2*Wp*S} PD={5*L+2*Wp*S}
+.ends TG
+
+* ---------------- Positive-edge D flip-flop: TSPC (true single-phase clock), 11T ----------------
+* Yuan-Svensson TSPC: three clocked stages + an output inverter. Only CLK is used (no inverted clock,
+* no local clock buffer), so the cell has 11 transistors instead of 22.
+*   stage 1 (open while CLK = 0):  nx = D'          PMOS D + PMOS CLK in series, NMOS D
+*   stage 2 (precharge / evaluate): CLK = 0 -> ny = 1;  CLK rises -> ny = nx' = D
+*   stage 3 (open while CLK = 1):  nq = ny' = D'    PMOS ny, NMOS CLK + NMOS ny in series
+*   output:                        Q  = nq' = D
+* Sizing: unit rule (series devices widened) everywhere EXCEPT the stage-3 NMOS pair, kept at 1x on purpose.
+* At the rising edge ny is still precharged high for a moment, so stage 3 briefly pulls nq down even when D = 0.
+* A weak stage-3 pull-down keeps that dip small (Q glitch 0.05 V instead of 0.52 V with 2x devices).
+* Internal node names are all different from the port names (SPICE names are not case sensitive).
+.subckt DFF D CLK Q VDD GND S=1
+Mp1 na D VDD VDD CMOSP L={L} W={2*Wp*S}
++ AS={5.0*Wp*S*L} AD={5.0*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp2 nx CLK na VDD CMOSP L={L} W={2*Wp*S}
++ AS={5.0*Wp*S*L} AD={5.0*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mn1 nx D GND GND CMOSN L={L} W={Wn*S}
++ AS={2.5*Wn*S*L} AD={2.5*Wn*S*L} PS={5*L+2*Wn*S} PD={5*L+2*Wn*S}
+Mp3 ny CLK VDD VDD CMOSP L={L} W={Wp*S}
++ AS={2.5*Wp*S*L} AD={2.5*Wp*S*L} PS={5*L+2*Wp*S} PD={5*L+2*Wp*S}
+Mn2 ny nx nb GND CMOSN L={L} W={2*Wn*S}
++ AS={5.0*Wn*S*L} AD={5.0*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn3 nb CLK GND GND CMOSN L={L} W={2*Wn*S}
++ AS={5.0*Wn*S*L} AD={5.0*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mp4 nq ny VDD VDD CMOSP L={L} W={Wp*S}
++ AS={2.5*Wp*S*L} AD={2.5*Wp*S*L} PS={5*L+2*Wp*S} PD={5*L+2*Wp*S}
+Mn4 nq CLK nc GND CMOSN L={L} W={Wn*S}
++ AS={2.5*Wn*S*L} AD={2.5*Wn*S*L} PS={5*L+2*Wn*S} PD={5*L+2*Wn*S}
+Mn5 nc ny GND GND CMOSN L={L} W={Wn*S}
++ AS={2.5*Wn*S*L} AD={2.5*Wn*S*L} PS={5*L+2*Wn*S} PD={5*L+2*Wn*S}
+XI6 nq Q VDD GND INV S={S}
+.ends DFF
+
+* ================= Additional cells =================
+* AOI21: Y = (A.B + C)'. NMOS: A-B series (2x) parallel with C (1x). PMOS: A || B (2x) in series with C (2x).
+* B is the transistor next to the output in both networks, so connect the LATEST-arriving signal to B
+* (Weste & Harris ch. 9: put the late input nearest the output).
+.subckt AOI21 A B C Y VDD GND S=1
+Mn1 Y  B  n1  GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn2 n1 A  GND GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn3 Y  C  GND GND CMOSN L={L} W={Wn*S}
++ AS={2.5*Wn*S*L} AD={2.5*Wn*S*L} PS={5*L+2*Wn*S} PD={5*L+2*Wn*S}
+Mp1 p1 C  VDD VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp2 Y  A  p1  VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp3 Y  B  p1  VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+.ends AOI21
+
+* OAI21: Y = ((A + B).C)'. NMOS: A || B (2x) in series with C (2x). PMOS: A-B series (2x) parallel with C (1x).
+* B is next to the output in both networks (late input goes to B).
+.subckt OAI21 A B C Y VDD GND S=1
+Mn1 Y  A  n1  GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn2 Y  B  n1  GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn3 n1 C  GND GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mp1 Y  B  p1  VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp2 p1 A  VDD VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp3 Y  C  VDD VDD CMOSP L={L} W={Wp*S}
++ AS={2.5*Wp*S*L} AD={2.5*Wp*S*L} PS={5*L+2*Wp*S} PD={5*L+2*Wp*S}
+.ends OAI21
+
+* XNOR2 = XOR2 with the pull-up and pull-down pairs swapped (same 12 transistors).
+* PUN (Y high when A == B): series pairs (A', B') || (A, B)  -- PMOS conduct on a low gate
+* PDN (Y low when A != B):  series pairs (A, B') || (A', B)
+.subckt XNOR2 A B Y VDD GND S=1
+XIa A Ab VDD GND INV S={S}
+XIb B Bb VDD GND INV S={S}
+Mp1 p1 A  VDD VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp2 Y  B  p1  VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp3 p2 Ab VDD VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mp4 Y  Bb p2  VDD CMOSP L={L} W={2*Wp*S}
++ AS={5*Wp*S*L} AD={5*Wp*S*L} PS={5*L+4*Wp*S} PD={5*L+4*Wp*S}
+Mn1 Y  A  n1  GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn2 n1 Bb GND GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn3 Y  Ab n2  GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+Mn4 n2 B  GND GND CMOSN L={L} W={2*Wn*S}
++ AS={5*Wn*S*L} AD={5*Wn*S*L} PS={5*L+4*Wn*S} PD={5*L+4*Wn*S}
+.ends XNOR2

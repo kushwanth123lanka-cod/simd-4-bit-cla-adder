@@ -1,0 +1,83 @@
+* Part I Q11 (PRE-LAYOUT, for comparison): power of the registered circuit at T = 1 ns. Complete circuit of Fig. 1(i) -- input registers, 4-bit CLA adder, output registers
+* Clock period T (change it here). Rising edges at T, 2T, 3T, ...
+* Vector k is applied to the inputs at (k+0.5)T, captured by the input DFFs at edge (k+1)T,
+* added during that cycle, and captured by the output DFFs at edge (k+2)T.
+* So the registered sum of vector k is valid on so*/co between edges (k+2)T and (k+3)T.
+* Assumption: c0 is registered too (Fig. 1(i) shows only a and b) so Q9's c0 transition is clocked like a and b.
+* The final sum outputs (and cout) drive the specified load inverter.
+*   vector  0: A= 0 B= 0 c0=0 -> sum= 0
+*   vector  1: A=15 B= 0 c0=0 -> sum=15
+*   vector  2: A=15 B= 0 c0=1 -> sum=16
+*   vector  3: A=15 B= 0 c0=0 -> sum=15
+*   vector  4: A=15 B= 1 c0=0 -> sum=16
+*   vector  5: A= 0 B= 0 c0=0 -> sum= 0
+*   vector  6: A=15 B=15 c0=1 -> sum=31
+*   vector  7: A= 5 B=10 c0=0 -> sum=15
+*   vector  8: A= 5 B=10 c0=1 -> sum=16
+*   vector  9: A= 9 B= 7 c0=0 -> sum=16
+*   vector 10: A= 3 B=12 c0=1 -> sum=16
+*   vector 11: A= 8 B= 8 c0=0 -> sum=16
+*   vector 12: A= 0 B= 0 c0=1 -> sum= 1
+*   vector 13: A=15 B=15 c0=0 -> sum=30
+*   vector 14: A= 7 B= 8 c0=1 -> sum=16
+*   vector 15: A=10 B= 5 c0=1 -> sum=16
+*   vector 16: A= 1 B=15 c0=0 -> sum=16
+*   vector 17: A= 6 B= 9 c0=1 -> sum=16
+*   vector 18: A=12 B= 3 c0=0 -> sum=15
+*   vector 19: A= 0 B= 0 c0=0 -> sum= 0
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include cla.cir
+
+.param T=1n
+.param tr=50p
+
+Vdd VDD gnd 1.8
+Vchip VCHIP gnd 1.8
+VCLK CLK gnd PULSE(0 1.8 {T-tr/2} {tr} {tr} {T/2-tr} {T})
+Va0 a0_in gnd PWL(0 0.0 {(1+0.5)*T} 0.0 {(1+0.5)*T+tr} 1.8 {(5+0.5)*T} 1.8 {(5+0.5)*T+tr} 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(11+0.5)*T} 1.8 {(11+0.5)*T+tr} 0.0 {(13+0.5)*T} 0.0 {(13+0.5)*T+tr} 1.8 {(15+0.5)*T} 1.8 {(15+0.5)*T+tr} 0.0 {(16+0.5)*T} 0.0 {(16+0.5)*T+tr} 1.8 {(17+0.5)*T} 1.8 {(17+0.5)*T+tr} 0.0)
+Vb0 b0_in gnd PWL(0 0.0 {(4+0.5)*T} 0.0 {(4+0.5)*T+tr} 1.8 {(5+0.5)*T} 1.8 {(5+0.5)*T+tr} 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(7+0.5)*T} 1.8 {(7+0.5)*T+tr} 0.0 {(9+0.5)*T} 0.0 {(9+0.5)*T+tr} 1.8 {(10+0.5)*T} 1.8 {(10+0.5)*T+tr} 0.0 {(13+0.5)*T} 0.0 {(13+0.5)*T+tr} 1.8 {(14+0.5)*T} 1.8 {(14+0.5)*T+tr} 0.0 {(15+0.5)*T} 0.0 {(15+0.5)*T+tr} 1.8 {(19+0.5)*T} 1.8 {(19+0.5)*T+tr} 0.0)
+Va1 a1_in gnd PWL(0 0.0 {(1+0.5)*T} 0.0 {(1+0.5)*T+tr} 1.8 {(5+0.5)*T} 1.8 {(5+0.5)*T+tr} 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(7+0.5)*T} 1.8 {(7+0.5)*T+tr} 0.0 {(10+0.5)*T} 0.0 {(10+0.5)*T+tr} 1.8 {(11+0.5)*T} 1.8 {(11+0.5)*T+tr} 0.0 {(13+0.5)*T} 0.0 {(13+0.5)*T+tr} 1.8 {(16+0.5)*T} 1.8 {(16+0.5)*T+tr} 0.0 {(17+0.5)*T} 0.0 {(17+0.5)*T+tr} 1.8 {(18+0.5)*T} 1.8 {(18+0.5)*T+tr} 0.0)
+Vb1 b1_in gnd PWL(0 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(10+0.5)*T} 1.8 {(10+0.5)*T+tr} 0.0 {(13+0.5)*T} 0.0 {(13+0.5)*T+tr} 1.8 {(14+0.5)*T} 1.8 {(14+0.5)*T+tr} 0.0 {(16+0.5)*T} 0.0 {(16+0.5)*T+tr} 1.8 {(17+0.5)*T} 1.8 {(17+0.5)*T+tr} 0.0 {(18+0.5)*T} 0.0 {(18+0.5)*T+tr} 1.8 {(19+0.5)*T} 1.8 {(19+0.5)*T+tr} 0.0)
+Va2 a2_in gnd PWL(0 0.0 {(1+0.5)*T} 0.0 {(1+0.5)*T+tr} 1.8 {(5+0.5)*T} 1.8 {(5+0.5)*T+tr} 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(9+0.5)*T} 1.8 {(9+0.5)*T+tr} 0.0 {(13+0.5)*T} 0.0 {(13+0.5)*T+tr} 1.8 {(15+0.5)*T} 1.8 {(15+0.5)*T+tr} 0.0 {(17+0.5)*T} 0.0 {(17+0.5)*T+tr} 1.8 {(19+0.5)*T} 1.8 {(19+0.5)*T+tr} 0.0)
+Vb2 b2_in gnd PWL(0 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(7+0.5)*T} 1.8 {(7+0.5)*T+tr} 0.0 {(9+0.5)*T} 0.0 {(9+0.5)*T+tr} 1.8 {(11+0.5)*T} 1.8 {(11+0.5)*T+tr} 0.0 {(13+0.5)*T} 0.0 {(13+0.5)*T+tr} 1.8 {(14+0.5)*T} 1.8 {(14+0.5)*T+tr} 0.0 {(15+0.5)*T} 0.0 {(15+0.5)*T+tr} 1.8 {(17+0.5)*T} 1.8 {(17+0.5)*T+tr} 0.0)
+Va3 a3_in gnd PWL(0 0.0 {(1+0.5)*T} 0.0 {(1+0.5)*T+tr} 1.8 {(5+0.5)*T} 1.8 {(5+0.5)*T+tr} 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(7+0.5)*T} 1.8 {(7+0.5)*T+tr} 0.0 {(9+0.5)*T} 0.0 {(9+0.5)*T+tr} 1.8 {(10+0.5)*T} 1.8 {(10+0.5)*T+tr} 0.0 {(11+0.5)*T} 0.0 {(11+0.5)*T+tr} 1.8 {(12+0.5)*T} 1.8 {(12+0.5)*T+tr} 0.0 {(13+0.5)*T} 0.0 {(13+0.5)*T+tr} 1.8 {(14+0.5)*T} 1.8 {(14+0.5)*T+tr} 0.0 {(15+0.5)*T} 0.0 {(15+0.5)*T+tr} 1.8 {(16+0.5)*T} 1.8 {(16+0.5)*T+tr} 0.0 {(18+0.5)*T} 0.0 {(18+0.5)*T+tr} 1.8 {(19+0.5)*T} 1.8 {(19+0.5)*T+tr} 0.0)
+Vb3 b3_in gnd PWL(0 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(9+0.5)*T} 1.8 {(9+0.5)*T+tr} 0.0 {(10+0.5)*T} 0.0 {(10+0.5)*T+tr} 1.8 {(12+0.5)*T} 1.8 {(12+0.5)*T+tr} 0.0 {(13+0.5)*T} 0.0 {(13+0.5)*T+tr} 1.8 {(15+0.5)*T} 1.8 {(15+0.5)*T+tr} 0.0 {(16+0.5)*T} 0.0 {(16+0.5)*T+tr} 1.8 {(18+0.5)*T} 1.8 {(18+0.5)*T+tr} 0.0)
+Vc0 c0_in gnd PWL(0 0.0 {(2+0.5)*T} 0.0 {(2+0.5)*T+tr} 1.8 {(3+0.5)*T} 1.8 {(3+0.5)*T+tr} 0.0 {(6+0.5)*T} 0.0 {(6+0.5)*T+tr} 1.8 {(7+0.5)*T} 1.8 {(7+0.5)*T+tr} 0.0 {(8+0.5)*T} 0.0 {(8+0.5)*T+tr} 1.8 {(9+0.5)*T} 1.8 {(9+0.5)*T+tr} 0.0 {(10+0.5)*T} 0.0 {(10+0.5)*T+tr} 1.8 {(11+0.5)*T} 1.8 {(11+0.5)*T+tr} 0.0 {(12+0.5)*T} 0.0 {(12+0.5)*T+tr} 1.8 {(13+0.5)*T} 1.8 {(13+0.5)*T+tr} 0.0 {(14+0.5)*T} 0.0 {(14+0.5)*T+tr} 1.8 {(16+0.5)*T} 1.8 {(16+0.5)*T+tr} 0.0 {(17+0.5)*T} 0.0 {(17+0.5)*T+tr} 1.8 {(18+0.5)*T} 1.8 {(18+0.5)*T+tr} 0.0)
+
+* input registers
+XRA0 a0_in CLK a0 VCHIP gnd DFF
+XRA1 a1_in CLK a1 VCHIP gnd DFF
+XRA2 a2_in CLK a2 VCHIP gnd DFF
+XRA3 a3_in CLK a3 VCHIP gnd DFF
+XRB0 b0_in CLK b0 VCHIP gnd DFF
+XRB1 b1_in CLK b1 VCHIP gnd DFF
+XRB2 b2_in CLK b2 VCHIP gnd DFF
+XRB3 b3_in CLK b3 VCHIP gnd DFF
+XRC0 c0_in CLK c0 VCHIP gnd DFF
+* 4-bit CLA adder
+XADD a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 VCHIP gnd CLA_ADDER4
+* output registers
+XRS0 s0 CLK so0 VCHIP gnd DFF
+XRS1 s1 CLK so1 VCHIP gnd DFF
+XRS2 s2 CLK so2 VCHIP gnd DFF
+XRS3 s3 CLK so3 VCHIP gnd DFF
+XRC4 c4 CLK co  VDD gnd DFF
+* loads on the outputs
+XL0 so0 l0 VDD gnd LOADINV
+XL1 so1 l1 VDD gnd LOADINV
+XL2 so2 l2 VDD gnd LOADINV
+XL3 so3 l3 VDD gnd LOADINV
+XL4 co  l4 VDD gnd LOADINV
+
+.tran 5p {23*T}
+
+.meas tran iavg AVG i(vchip) FROM={2*T} TO={22*T}
+.meas tran pavg PARAM='-1.8*iavg'
+* power drawn from the clock source (it charges the flip-flops' clock inputs), and chip + clock together
+.meas tran pclk AVG par('-v(clk)*i(vclk)') FROM={2*T} TO={22*T}
+.meas tran ptot PARAM='pavg+pclk'
+.control
+run
+.endc
+.end

@@ -1,0 +1,3 @@
+tb_fpga_tops SUMMARY : 1684 passed, 0 failed
+ RESULT: ALL TESTS PASSED
+../tb/tb_fpga_tops.v:123: $finish called at 5364065000 (1ps)

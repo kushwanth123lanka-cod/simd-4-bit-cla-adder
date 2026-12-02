@@ -1,0 +1,440 @@
+magic
+tech scmos
+timestamp 1794486423
+<< nwell >>
+rect -3 370 751 436
+rect -3 222 798 288
+rect -3 74 375 140
+<< metal1 >>
+rect -38 304 -30 432
+rect 0 424 833 432
+rect -38 296 748 304
+rect -38 156 -30 296
+rect 825 284 833 424
+rect 0 276 833 284
+rect -38 148 795 156
+rect -38 8 -30 148
+rect 825 136 833 276
+rect 0 128 833 136
+rect -38 0 372 8
+rect 825 0 833 128
+<< metal3 >>
+rect -98 205 -93 330
+rect -89 61 -84 381
+rect -80 47 -75 372
+rect 15 353 20 379
+rect 30 345 35 362
+rect 3 187 8 194
+rect 12 169 17 212
+rect 15 78 20 164
+rect 30 49 35 216
+rect 41 207 46 241
+rect 57 221 62 370
+rect 105 355 110 362
+rect 123 353 128 360
+rect 152 355 157 362
+rect 170 353 175 360
+rect 202 353 207 379
+rect 244 365 249 372
+rect 217 345 222 362
+rect 292 355 297 362
+rect 310 353 315 360
+rect 339 355 344 362
+rect 357 353 362 360
+rect 389 353 394 379
+rect 431 365 436 381
+rect 404 345 409 362
+rect 479 355 484 362
+rect 497 353 502 360
+rect 526 355 531 362
+rect 544 353 549 360
+rect 576 353 581 379
+rect 591 345 596 362
+rect 132 335 137 342
+rect 179 286 184 342
+rect 59 205 64 212
+rect 77 207 82 272
+rect 106 207 111 241
+rect 124 207 129 281
+rect 153 207 158 232
+rect 171 207 176 250
+rect 189 207 194 263
+rect 218 207 223 232
+rect 236 207 241 290
+rect 265 207 270 250
+rect 294 207 299 290
+rect 319 277 324 342
+rect 68 196 73 203
+rect 133 178 138 194
+rect 180 160 185 203
+rect 245 151 250 194
+rect 256 142 261 194
+rect 285 133 290 194
+rect 108 78 113 119
+rect 201 78 206 110
+rect 294 78 299 101
+rect 57 69 62 74
+rect 150 69 155 74
+rect 243 69 248 74
+rect 123 47 128 54
+rect 216 49 221 56
+rect 309 49 314 216
+rect 323 133 328 212
+rect 341 196 346 212
+rect 350 189 355 272
+rect 366 246 371 342
+rect 506 255 511 342
+rect 553 295 558 342
+rect 359 142 364 212
+rect 388 133 393 212
+rect 406 178 411 212
+rect 415 189 420 241
+rect 435 151 440 212
+rect 453 196 458 212
+rect 462 142 467 194
+rect 471 160 476 212
+rect 500 151 505 212
+rect 518 178 523 212
+rect 547 207 552 281
+rect 618 221 623 370
+rect 666 355 671 362
+rect 684 353 689 360
+rect 713 355 718 362
+rect 731 353 736 360
+rect 693 268 698 342
+rect 527 160 532 194
+rect 565 187 570 212
+rect 583 205 588 212
+rect 574 124 579 203
+rect 612 178 617 212
+rect 630 169 635 212
+rect 648 196 653 212
+rect 677 207 682 241
+rect 639 115 644 194
+rect 695 187 700 212
+rect 713 207 718 272
+rect 740 237 745 342
+rect 704 106 709 203
+rect 742 160 747 212
+rect 760 187 765 212
+rect 769 198 774 203
+rect 778 142 783 212
+rect 336 69 341 74
+<< m4contact >>
+rect -89 381 -84 386
+rect -98 330 -93 335
+rect -98 200 -93 205
+rect 431 381 436 386
+rect -89 56 -84 61
+rect -80 372 -75 377
+rect 15 348 20 353
+rect 30 362 35 367
+rect 41 241 46 246
+rect 30 216 35 221
+rect 3 182 8 187
+rect 12 164 20 169
+rect 105 362 110 367
+rect 152 362 157 367
+rect 123 348 128 353
+rect 170 348 175 353
+rect 244 372 249 377
+rect 202 348 207 353
+rect 217 362 222 367
+rect 292 362 297 367
+rect 339 362 344 367
+rect 310 348 315 353
+rect 357 348 362 353
+rect 389 348 394 353
+rect 404 362 409 367
+rect 479 362 484 367
+rect 526 362 531 367
+rect 497 348 502 353
+rect 544 348 549 353
+rect 576 348 581 353
+rect 591 362 596 367
+rect 132 330 137 335
+rect 124 281 129 286
+rect 179 281 184 286
+rect 236 290 241 295
+rect 57 216 62 221
+rect 77 272 82 277
+rect 106 241 111 246
+rect 189 263 194 268
+rect 171 250 176 255
+rect 153 232 158 237
+rect 218 232 223 237
+rect 294 290 299 295
+rect 265 250 270 255
+rect 319 272 324 277
+rect 350 272 355 277
+rect 309 216 314 221
+rect 59 200 64 205
+rect 68 191 73 196
+rect 133 173 138 178
+rect 180 155 185 160
+rect 245 146 250 151
+rect 256 137 261 142
+rect 285 128 290 133
+rect 108 119 113 124
+rect 201 110 206 115
+rect 294 101 299 106
+rect 216 56 221 61
+rect -80 42 -75 47
+rect 341 191 346 196
+rect 553 290 558 295
+rect 506 250 511 255
+rect 547 281 552 286
+rect 366 241 371 246
+rect 415 241 420 246
+rect 359 137 364 142
+rect 323 128 328 133
+rect 406 173 411 178
+rect 453 191 458 196
+rect 435 146 440 151
+rect 471 155 476 160
+rect 666 362 671 367
+rect 713 362 718 367
+rect 684 348 689 353
+rect 731 348 736 353
+rect 693 263 698 268
+rect 713 272 718 277
+rect 618 216 623 221
+rect 677 241 682 246
+rect 518 173 523 178
+rect 565 182 570 187
+rect 527 155 532 160
+rect 500 146 505 151
+rect 462 137 467 142
+rect 388 128 393 133
+rect 583 200 588 205
+rect 612 173 617 178
+rect 630 164 635 169
+rect 574 119 579 124
+rect 648 191 653 196
+rect 740 232 745 237
+rect 695 182 700 187
+rect 639 110 644 115
+rect 760 182 765 187
+rect 742 155 747 160
+rect 778 137 783 142
+rect 704 101 709 106
+rect 123 42 128 47
+<< metal4 >>
+rect -84 381 431 386
+rect -75 372 244 377
+rect 35 362 105 367
+rect 110 362 152 367
+rect 222 362 292 367
+rect 297 362 339 367
+rect 409 362 479 367
+rect 484 362 526 367
+rect 596 362 666 367
+rect 671 362 713 367
+rect 20 348 123 353
+rect 128 348 170 353
+rect 207 348 310 353
+rect 315 348 357 353
+rect 394 348 497 353
+rect 502 348 544 353
+rect 581 348 684 353
+rect 689 348 731 353
+rect -93 330 132 335
+rect 241 290 294 295
+rect 299 290 553 295
+rect 129 281 179 286
+rect 184 281 547 286
+rect 82 272 319 277
+rect 355 272 713 277
+rect 194 263 693 268
+rect 176 250 265 255
+rect 270 250 506 255
+rect 46 241 106 246
+rect 111 241 366 246
+rect 420 241 677 246
+rect 158 232 218 237
+rect 223 232 740 237
+rect 35 216 57 221
+rect 314 216 618 221
+rect -93 200 59 205
+rect 64 200 583 205
+rect 73 191 341 196
+rect 346 191 453 196
+rect 458 191 648 196
+rect 8 182 565 187
+rect 570 182 695 187
+rect 700 182 760 187
+rect 138 173 406 178
+rect 411 173 518 178
+rect 523 173 612 178
+rect 20 164 630 169
+rect 185 155 471 160
+rect 532 155 742 160
+rect 250 146 435 151
+rect 440 146 500 151
+rect 261 137 359 142
+rect 467 137 778 142
+rect 290 128 323 133
+rect 328 128 388 133
+rect 113 119 574 124
+rect 206 110 639 115
+rect 299 101 704 106
+rect -84 56 216 61
+rect -75 42 123 47
+use aoi21  aoi21_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 311 0 1 148
+box -3 0 68 140
+use aoi21  aoi21_1 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 423 0 1 148
+box -3 0 68 140
+use aoi21  aoi21_2 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 600 0 1 148
+box -3 0 68 140
+use inv  inv_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 0 0 1 148
+box -3 0 32 140
+use inv  inv_1 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 253 0 1 148
+box -3 0 32 140
+use inv  inv_2 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 282 0 1 148
+box -3 0 32 140
+use nand2  nand2_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 376 0 1 148
+box -3 0 50 140
+use nand2  nand2_1 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 488 0 1 148
+box -3 0 50 140
+use nand2  nand2_2 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 93 0 1 296
+box -3 0 50 140
+use nand2  nand2_3 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 280 0 1 296
+box -3 0 50 140
+use nand2  nand2_4 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 467 0 1 296
+box -3 0 50 140
+use nand2  nand2_5 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 654 0 1 296
+box -3 0 50 140
+use nor2  nor2_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 94 0 1 148
+box -3 0 50 140
+use nor2  nor2_1 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 206 0 1 148
+box -3 0 50 140
+use nor2  nor2_2 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 140 0 1 296
+box -3 0 50 140
+use nor2  nor2_3 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 327 0 1 296
+box -3 0 50 140
+use nor2  nor2_4 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 514 0 1 296
+box -3 0 50 140
+use nor2  nor2_5 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 701 0 1 296
+box -3 0 50 140
+use oai21  oai21_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 29 0 1 148
+box -3 0 68 140
+use oai21  oai21_1 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 141 0 1 148
+box -3 0 68 140
+use oai21  oai21_2 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 535 0 1 148
+box -3 0 68 140
+use oai21  oai21_3 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 665 0 1 148
+box -3 0 68 140
+use oai21  oai21_4 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 730 0 1 148
+box -3 0 68 140
+use xnor2  xnor2_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 186 0 1 0
+box -3 0 96 140
+use xor2  xor2_0 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 0 0 1 0
+box -3 0 96 140
+use xor2  xor2_1 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 93 0 1 0
+box -3 0 96 140
+use xor2  xor2_2 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 279 0 1 0
+box -3 0 96 140
+use xor2  xor2_3 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 0 0 1 296
+box -3 0 96 140
+use xor2  xor2_4 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 187 0 1 296
+box -3 0 96 140
+use xor2  xor2_5 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 374 0 1 296
+box -3 0 96 140
+use xor2  xor2_6 ../Logic_Gates
+timestamp 1794486422
+transform 1 0 561 0 1 296
+box -3 0 96 140
+<< labels >>
+rlabel metal3 32 347 32 347 0 a0
+port 1 nsew
+rlabel metal3 219 347 219 347 0 a1
+port 2 nsew
+rlabel metal3 406 347 406 347 0 a2
+port 3 nsew
+rlabel metal3 593 347 593 347 0 a3
+port 4 nsew
+rlabel metal3 17 376 17 376 0 b0
+port 5 nsew
+rlabel metal3 204 376 204 376 0 b1
+port 6 nsew
+rlabel metal3 391 376 391 376 0 b2
+port 7 nsew
+rlabel metal3 578 376 578 376 0 b3
+port 8 nsew
+rlabel metal3 14 209 14 209 0 c0
+port 9 nsew
+rlabel metal3 59 71 59 71 0 s0
+port 10 nsew
+rlabel metal3 152 71 152 71 0 s1
+port 11 nsew
+rlabel metal3 245 71 245 71 0 s2
+port 12 nsew
+rlabel metal3 338 71 338 71 0 s3
+port 13 nsew
+rlabel metal3 771 200 771 200 0 c4
+port 14 nsew
+rlabel metal1 829 4 829 4 0 VDD
+port 15 nsew
+rlabel metal1 -34 4 -34 4 0 GND
+port 16 nsew
+<< end >>

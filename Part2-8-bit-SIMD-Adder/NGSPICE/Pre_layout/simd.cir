@@ -1,0 +1,25 @@
+* Part II: SIMD-reconfigurable 8-bit adder, built from two instances of the Part I adder.
+* Include after cells.cir and cla.cir of Part I.
+*
+* Carry-gating cell: cin1 = c4 AND (NOT simd).
+*   simd = 0: cin1 = c4 (8-bit mode).  simd = 1: cin1 = 0 (two independent 4-bit adders).
+* Chosen from seven simulated candidates: NAND2 + 2x inverter. c4 uses the NAND2 input next to the output.
+.subckt GATING c4 simd cin1 VDD GND
+XI simd sb VDD GND INV
+XN sb c4 x VDD GND NAND2
+XO x cin1 VDD GND INV S=2
+.ends GATING
+
+* cout0 = carry out of the low nibble (the low lane's carry flag in dual mode)
+* cout1 = carry out of the high nibble (the 8-bit carry in 8-bit mode)
+.subckt SIMD8 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin simd s0 s1 s2 s3 s4 s5 s6 s7 cout0 cout1 VDD GND
+XCLA0 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout0 VDD GND CLA_ADDER4
+XGATE cout0 simd cin1 VDD GND GATING
+XCLA1 a4 a5 a6 a7 b4 b5 b6 b7 cin1 s4 s5 s6 s7 cout1 VDD GND CLA_ADDER4
+.ends SIMD8
+
+* Baseline for the penalty measurements: Cout of CLA0 wired straight to Cin of CLA1, no gating logic.
+.subckt ADDER8 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0 s1 s2 s3 s4 s5 s6 s7 cout VDD GND
+XCLA0 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 c4 VDD GND CLA_ADDER4
+XCLA1 a4 a5 a6 a7 b4 b5 b6 b7 c4 s4 s5 s6 s7 cout VDD GND CLA_ADDER4
+.ends ADDER8

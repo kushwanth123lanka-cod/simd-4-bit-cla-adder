@@ -1,0 +1,36 @@
+* Part I Q9 extra: the generate-path transitions, post-layout (adder4.mag) vs schematic
+* A,B: 0000,0000 (c0=0) -> 1111,1111 (c0=1) at 1 ns: every g rises, sum goes 0 -> 31 (s = 1111, c4 = 1)
+* and back at 4 ns: every g falls, sum goes 31 -> 0. Outputs drive the load inverter.
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include ../Pre_layout/cla.cir
+.include adder4_ext.cir
+Vdd VDD gnd 1.8
+VIN x gnd PULSE(0 1.8 1n 50p 50p 2.95n 6n)
+X1 x x x x x x x x x s0 s1 s2 s3 c4 VDD gnd CLA_ADDER4
+X2 x x x x x x x x x e0 e1 e2 e3 e4 VDD gnd ADDER4_EXT
+XL0 s0 l0 VDD gnd LOADINV
+XL1 s1 l1 VDD gnd LOADINV
+XL2 s2 l2 VDD gnd LOADINV
+XL3 s3 l3 VDD gnd LOADINV
+XL4 c4 l4 VDD gnd LOADINV
+XM0 e0 m0 VDD gnd LOADINV
+XM1 e1 m1 VDD gnd LOADINV
+XM2 e2 m2 VDD gnd LOADINV
+XM3 e3 m3 VDD gnd LOADINV
+XM4 e4 m4 VDD gnd LOADINV
+.tran 2p 7n
+.control
+run
+meas tran sch_c4_lh TRIG v(x) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 RISE=1
+meas tran lay_c4_lh TRIG v(x) VAL=0.9 RISE=1 TARG v(e4) VAL=0.9 RISE=1
+meas tran sch_s3_lh TRIG v(x) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 RISE=1
+meas tran lay_s3_lh TRIG v(x) VAL=0.9 RISE=1 TARG v(e3) VAL=0.9 RISE=1
+meas tran sch_c4_hl TRIG v(x) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 FALL=1
+meas tran lay_c4_hl TRIG v(x) VAL=0.9 FALL=1 TARG v(e4) VAL=0.9 FALL=1
+meas tran sch_s3_hl TRIG v(x) VAL=0.9 FALL=1 TARG v(s3) VAL=0.9 FALL=1
+meas tran lay_s3_hl TRIG v(x) VAL=0.9 FALL=1 TARG v(e3) VAL=0.9 FALL=1
+set curplottitle=kushwanth_lanka-2025102072-P1-Q9-gpath-postlayout
+plot v(x)+6 v(c4)+4 v(e4)+4 v(s3)+2 v(e3)+2
+.endc
+.end

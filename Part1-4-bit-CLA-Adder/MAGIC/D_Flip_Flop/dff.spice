@@ -1,0 +1,51 @@
+* NGSPICE file created from dff.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt dff D CLK Q VDD GND
+M1000 a_33_16# D GND Gnd nfet w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.648p ps=2.34u
+M1001 VDD a_12_60# Q VDD pfet w=1.8u l=0.18u
++  ad=2.106p pd=5.04u as=1.62p ps=5.4u
+M1002 a_12_60# CLK a_105_16# Gnd nfet w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.648p ps=2.34u
+M1003 a_69_16# a_33_16# a_57_16# Gnd nfet w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1004 GND a_12_60# Q Gnd nfet w=0.9u l=0.18u
++  ad=0.648p pd=2.34u as=0.81p ps=3.6u
+M1005 VDD CLK a_57_16# VDD pfet w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1006 a_33_16# CLK a_33_80# VDD pfet w=3.6u l=0.18u
++  ad=3.24p pd=9u as=2.592p ps=5.04u
+M1007 a_12_60# a_57_16# VDD VDD pfet w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1008 GND CLK a_69_16# Gnd nfet w=1.8u l=0.18u
++  ad=1.053p pd=3.24u as=1.296p ps=3.24u
+M1009 a_33_80# D VDD VDD pfet w=3.6u l=0.18u
++  ad=2.592p pd=5.04u as=2.106p ps=5.04u
+M1010 a_105_16# a_57_16# GND Gnd nfet w=0.9u l=0.18u
++  ad=0.648p pd=2.34u as=1.053p ps=3.24u
+C0 VDD D 0.0232f
+C1 a_57_16# GND 0.00338f
+C2 a_12_60# GND 0.00177f
+C3 a_33_16# CLK 0.11098f
+C4 a_12_60# D 0.01315f
+C5 D GND 0.00177f
+C6 VDD CLK 0.17976f
+C7 a_57_16# CLK 0.14423f
+C8 a_33_16# VDD 0.13837f
+C9 a_12_60# CLK 0.2533f
+C10 a_33_16# a_57_16# 0.21913f
+C11 a_12_60# a_33_16# 0.01497f
+C12 CLK GND 0.00405f
+C13 VDD Q 0.03537f
+C14 a_33_16# GND 0
+C15 a_69_16# CLK 0
+C16 a_12_60# Q 0.0834f
+C17 a_33_16# D 0.07086f
+C18 a_57_16# VDD 0.09852f
+C19 a_12_60# VDD 0.10029f
+C20 a_33_80# a_33_16# 0
+C21 a_12_60# a_57_16# 0.1161f
+.ends
+

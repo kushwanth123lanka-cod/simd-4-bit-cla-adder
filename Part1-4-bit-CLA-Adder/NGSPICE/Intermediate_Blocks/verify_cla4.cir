@@ -1,0 +1,35 @@
+* Part I: cla4 -- schematic vs post-layout (extracted), all 512 input patterns
+* inputs count in binary (gb0 = bit 0), one pattern every 1 ns
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include ../Pre_layout/cla.cir
+.include cla4_ext.cir
+Vdd VDD gnd 1.8
+Vgb0 gb0 gnd PULSE(0 1.8 1n 50p 50p 950p 2n)
+Vgb1 gb1 gnd PULSE(0 1.8 2n 50p 50p 1950p 4n)
+Vgb2 gb2 gnd PULSE(0 1.8 4n 50p 50p 3950p 8n)
+Vgb3 gb3 gnd PULSE(0 1.8 8n 50p 50p 7950p 16n)
+Vtb0 tb0 gnd PULSE(0 1.8 16n 50p 50p 15950p 32n)
+Vtb1 tb1 gnd PULSE(0 1.8 32n 50p 50p 31950p 64n)
+Vtb2 tb2 gnd PULSE(0 1.8 64n 50p 50p 63950p 128n)
+Vtb3 tb3 gnd PULSE(0 1.8 128n 50p 50p 127950p 256n)
+Vc0 c0 gnd PULSE(0 1.8 256n 50p 50p 255950p 512n)
+XS gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 c0 c1_s c2b_s c3_s c4_s VDD gnd CLA4
+XE gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 c0 c1_e c2b_e c3_e c4_e VDD gnd CLA4_EXT
+XLc1s c1_s lc1s VDD gnd LOADINV
+XLc1e c1_e lc1e VDD gnd LOADINV
+XLc2bs c2b_s lc2bs VDD gnd LOADINV
+XLc2be c2b_e lc2be VDD gnd LOADINV
+XLc3s c3_s lc3s VDD gnd LOADINV
+XLc3e c3_e lc3e VDD gnd LOADINV
+XLc4s c4_s lc4s VDD gnd LOADINV
+XLc4e c4_e lc4e VDD gnd LOADINV
+.tran 20p 512n
+.control
+run
+linearize v(gb0) v(gb1) v(gb2) v(gb3) v(tb0) v(tb1) v(tb2) v(tb3) v(c0) v(c1_s) v(c1_e) v(c2b_s) v(c2b_e) v(c3_s) v(c3_e) v(c4_s) v(c4_e)
+wrdata verify_cla4.txt v(gb0) v(gb1) v(gb2) v(gb3) v(tb0) v(tb1) v(tb2) v(tb3) v(c0) v(c1_s) v(c1_e) v(c2b_s) v(c2b_e) v(c3_s) v(c3_e) v(c4_s) v(c4_e)
+set curplottitle=kushwanth_lanka-2025102072-P1-cla4-sch-vs-layout
+plot v(c1_s)+0 v(c1_e)+0 v(c2b_s)+2 v(c2b_e)+2 v(c3_s)+4 v(c3_e)+4 v(c4_s)+6 v(c4_e)+6 xlimit 0 32n
+.endc
+.end

@@ -1,0 +1,40 @@
+* Part I Q9: my own critical-path vector (not the handout example)
+* The critical path of my adder starts at the low bits: a new group generate has to be formed from bit 0 and bit 1,
+* pass level 1 (XG10) and level 2 (XG30/XT30) of the Sklansky tree and the carry gate XC3, and then flip s3 in XS3.
+* c0 is not on this path (it enters only the last gate of each carry).
+* Vector, found as the slowest of all 261,632 input changes after layout:
+*   before  A = 0001 (1),  B = 0001 (1),  c0 = 1  ->  c4 s3..s0 = 0 0011 (3)
+*   after   A = 1011 (11), B = 1101 (13), c0 = 0  ->  c4 s3..s0 = 1 1000 (24)
+*   a1, a3, b2, b3 rise and c0 falls together at 1 ns; s3 rises.
+* Both the schematic adder (CLA_ADDER4) and the extracted layout (ADDER4_EXT) get the same inputs.
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include ../Pre_layout/cla.cir
+.include adder4_ext.cir
+Vdd VDD gnd 1.8
+Vh h gnd 1.8
+Vz z gnd 0
+Vr r gnd PWL(0 0 1n 0 1.05n 1.8)
+Vf f gnd PWL(0 1.8 1n 1.8 1.05n 0)
+*         a0 a1 a2 a3 b0 b1 b2 b3 c0
+XS h r z r h z r r f s0 s1 s2 s3 c4 VDD gnd CLA_ADDER4
+XE h r z r h z r r f e0 e1 e2 e3 e4 VDD gnd ADDER4_EXT
+XL0 s0 l0 VDD gnd LOADINV
+XL1 s1 l1 VDD gnd LOADINV
+XL2 s2 l2 VDD gnd LOADINV
+XL3 s3 l3 VDD gnd LOADINV
+XL4 c4 l4 VDD gnd LOADINV
+XM0 e0 m0 VDD gnd LOADINV
+XM1 e1 m1 VDD gnd LOADINV
+XM2 e2 m2 VDD gnd LOADINV
+XM3 e3 m3 VDD gnd LOADINV
+XM4 e4 m4 VDD gnd LOADINV
+.tran 2p 2.5n
+.meas tran tpd_sch TRIG v(r) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 RISE=1
+.meas tran tpd_lay TRIG v(r) VAL=0.9 RISE=1 TARG v(e3) VAL=0.9 RISE=1
+.control
+run
+set curplottitle=kushwanth_lanka-2025102072-P1-Q9-own-critical-path
+plot v(r)+6 v(f)+4 v(s3)+2 v(e3)
+.endc
+.end

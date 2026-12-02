@@ -1,0 +1,32 @@
+* NGSPICE file created from oai21.ext - technology: scmos
+
+
+.subckt OAI21_EXT A B C Y VDD GND
+M1000 a_3_16# B Y Gnd CMOSN w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.296p ps=3.24u
+M1001 a_15_80# A VDD VDD CMOSP w=3.6u l=0.18u
++  ad=2.592p pd=5.04u as=3.24p ps=9u
+M1002 VDD C Y VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=2.106p ps=5.04u
+M1003 Y A a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1004 Y B a_15_80# VDD CMOSP w=3.6u l=0.18u
++  ad=2.106p pd=5.04u as=2.592p ps=5.04u
+M1005 GND C a_3_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.296p ps=3.24u
+C0 A GND 0
+C1 B Y 0.10276f
+C2 a_3_16# Y 0.06478f
+C3 VDD C 0.06155f
+C4 a_3_16# A 0.00503f
+C5 B GND 0
+C6 C Y 0.06229f
+C7 VDD Y 0.01058f
+C8 VDD A 0.0232f
+C9 a_3_16# B 0.00464f
+C10 C GND 0.00257f
+C11 A Y 0.02025f
+C12 VDD B 0.0195f
+C13 a_3_16# C 0.00342f
+.ends
+

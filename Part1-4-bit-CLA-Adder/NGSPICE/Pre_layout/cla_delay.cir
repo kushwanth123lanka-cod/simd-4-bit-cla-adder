@@ -1,0 +1,42 @@
+* Part I Q9 (schematic version): worst-case carry propagation delay of the 4-bit CLA adder
+* A = 1111, B = 0000, so every p_i = 1 and g_i = 0: c0 has to ripple into every carry and sum.
+* c0 rises at 1 ns (S: 1111 -> 0000, c4: 0 -> 1) and falls at 3 ns (back again).
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include cla.cir
+
+Vdd VDD gnd 1.8
+Va a gnd 1.8
+Vb b gnd 0
+VC0 c0 gnd PULSE(0 1.8 1n 50p 50p 1.95n 4n)
+
+X1 a a a a b b b b c0 s0 s1 s2 s3 c4 VDD gnd CLA_ADDER4
+XL0 s0 l0 VDD gnd LOADINV
+XL1 s1 l1 VDD gnd LOADINV
+XL2 s2 l2 VDD gnd LOADINV
+XL3 s3 l3 VDD gnd LOADINV
+XL4 c4 l4 VDD gnd LOADINV
+
+.tran 2p 5n
+
+.control
+run
+* c0 rising: sums fall (tpHL), c4 rises (tpLH)
+meas tran s0_hl TRIG v(c0) VAL=0.9 RISE=1 TARG v(s0) VAL=0.9 FALL=1
+meas tran s1_hl TRIG v(c0) VAL=0.9 RISE=1 TARG v(s1) VAL=0.9 FALL=1
+meas tran s2_hl TRIG v(c0) VAL=0.9 RISE=1 TARG v(s2) VAL=0.9 FALL=1
+meas tran s3_hl TRIG v(c0) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 FALL=1
+meas tran c4_lh TRIG v(c0) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 RISE=1
+* c0 falling: sums rise (tpLH), c4 falls (tpHL)
+meas tran s0_lh TRIG v(c0) VAL=0.9 FALL=1 TARG v(s0) VAL=0.9 RISE=1
+meas tran s1_lh TRIG v(c0) VAL=0.9 FALL=1 TARG v(s1) VAL=0.9 RISE=1
+meas tran s2_lh TRIG v(c0) VAL=0.9 FALL=1 TARG v(s2) VAL=0.9 RISE=1
+meas tran s3_lh TRIG v(c0) VAL=0.9 FALL=1 TARG v(s3) VAL=0.9 RISE=1
+meas tran c4_hl TRIG v(c0) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 FALL=1
+compose alld values $&s0_hl $&s1_hl $&s2_hl $&s3_hl $&c4_lh $&s0_lh $&s1_lh $&s2_lh $&s3_lh $&c4_hl
+let tpd_max = vecmax(alld)
+print tpd_max
+set curplottitle=kushwanth_lanka-2025102072-P1-Q9-cla-worstcase
+plot v(c0)+10 v(s0)+8 v(s1)+6 v(s2)+4 v(s3)+2 v(c4)
+.endc
+.end

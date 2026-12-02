@@ -1,0 +1,17 @@
+* Part I: voltage scaling of the complete post-layout circuit (results of the VDD sweep, plotted in ngspice)
+* VDD (V), measured clock limit fmax (MHz), total power at own fmax (mW) and energy per clock cycle (pJ)
+* a dummy source so that ngspice has a circuit to load
+Vdummy d 0 1
+Rdummy d 0 1k
+.control
+setplot new
+compose vdd values 1.8 1.6 1.4 1.2 1 0.9 0.8 0.7 0.6 0.5 0.45 0.4 0.35 0.3 0.25 0.2
+compose fmax_mhz values 1000 867.49 717.81 549.33 365.96 268.23 173.69 87.803 28.463 5.1974 1.901 0.6559 0.21854 0.071704 0.023755 0.0080321
+compose energy_pj values 2.8711 2.2396 1.695 1.2313 0.84191 0.6747 0.52641 0.39721 0.28547 0.19596 0.15944 0.12831 0.10051 0.076508 0.057489 0.04498
+compose power_mw values 2.8711 1.9428 1.2167 0.67637 0.30811 0.18098 0.091433 0.034876 0.0081254 0.0010185 0.00030309 8.416e-05 2.1965e-05 5.4859e-06 1.3656e-06 3.6128e-07
+set curplottitle=kushwanth_lanka-2025102072-P1-Q11-vdd-scaling-fmax
+plot fmax_mhz vs vdd ylog xlabel VDD ylabel MHz
+set curplottitle=kushwanth_lanka-2025102072-P1-Q11-vdd-scaling-power-energy
+plot energy_pj power_mw vs vdd ylog xlabel VDD
+.endc
+.end

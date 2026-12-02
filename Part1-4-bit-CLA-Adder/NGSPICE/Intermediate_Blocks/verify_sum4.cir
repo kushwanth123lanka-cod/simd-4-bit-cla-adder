@@ -1,0 +1,34 @@
+* Part I: sum4 -- schematic vs post-layout (extracted), all 256 input patterns
+* inputs count in binary (p0 = bit 0), one pattern every 1 ns
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include ../Pre_layout/cla.cir
+.include sum4_ext.cir
+Vdd VDD gnd 1.8
+Vp0 p0 gnd PULSE(0 1.8 1n 50p 50p 950p 2n)
+Vp1 p1 gnd PULSE(0 1.8 2n 50p 50p 1950p 4n)
+Vp2 p2 gnd PULSE(0 1.8 4n 50p 50p 3950p 8n)
+Vp3 p3 gnd PULSE(0 1.8 8n 50p 50p 7950p 16n)
+Vc0 c0 gnd PULSE(0 1.8 16n 50p 50p 15950p 32n)
+Vc1 c1 gnd PULSE(0 1.8 32n 50p 50p 31950p 64n)
+Vc2b c2b gnd PULSE(0 1.8 64n 50p 50p 63950p 128n)
+Vc3 c3 gnd PULSE(0 1.8 128n 50p 50p 127950p 256n)
+XS p0 p1 p2 p3 c0 c1 c2b c3 s0_s s1_s s2_s s3_s VDD gnd SUM4
+XE p0 p1 p2 p3 c0 c1 c2b c3 s0_e s1_e s2_e s3_e VDD gnd SUM4_EXT
+XLs0s s0_s ls0s VDD gnd LOADINV
+XLs0e s0_e ls0e VDD gnd LOADINV
+XLs1s s1_s ls1s VDD gnd LOADINV
+XLs1e s1_e ls1e VDD gnd LOADINV
+XLs2s s2_s ls2s VDD gnd LOADINV
+XLs2e s2_e ls2e VDD gnd LOADINV
+XLs3s s3_s ls3s VDD gnd LOADINV
+XLs3e s3_e ls3e VDD gnd LOADINV
+.tran 20p 256n
+.control
+run
+linearize v(p0) v(p1) v(p2) v(p3) v(c0) v(c1) v(c2b) v(c3) v(s0_s) v(s0_e) v(s1_s) v(s1_e) v(s2_s) v(s2_e) v(s3_s) v(s3_e)
+wrdata verify_sum4.txt v(p0) v(p1) v(p2) v(p3) v(c0) v(c1) v(c2b) v(c3) v(s0_s) v(s0_e) v(s1_s) v(s1_e) v(s2_s) v(s2_e) v(s3_s) v(s3_e)
+set curplottitle=kushwanth_lanka-2025102072-P1-sum4-sch-vs-layout
+plot v(s0_s)+0 v(s0_e)+0 v(s1_s)+2 v(s1_e)+2 v(s2_s)+4 v(s2_e)+4 v(s3_s)+6 v(s3_e)+6 xlimit 0 32n
+.endc
+.end

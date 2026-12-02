@@ -1,0 +1,57 @@
+* Part II Q3: each design's slowest post-layout transition, found by searching every single-input change
+* (and, for mode 1, multi-input changes), side by side. Schematic copies get the same change.
+* b = baseline, 0x76 + 0x04 -> 0x7E + 0x04, cin = 1, S7 rising (a3 rises)
+* s = SIMD mode 0, 0x75 + 0x05 -> 0x7D + 0x05, cin = 1, S7 rising (a3 rises)
+* m = SIMD mode 1, 0x11 + 0x11 -> 0xFF + 0x99, cin = 0, S3 rising (a1, a2, a3, a5, a6, a7, b3, b7 rise together)
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Logic_Gates/cells.cir
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Pre_layout/cla.cir
+.include ../Pre_layout/simd.cir
+.include simd8_ext.cir
+.include adder8_ext.cir
+Vdd VDD gnd 1.8
+Vh h gnd 1.8
+Vz z gnd 0
+Vr r gnd PULSE(0 1.8 1n 50p 50p 1.45n 3n)
+Vf f gnd PULSE(1.8 0 1n 50p 50p 1.45n 3n)
+.subckt L8 s0 s1 s2 s3 s4 s5 s6 s7 c VDD GND
+XL0 s0 l0 VDD GND LOADINV
+XL1 s1 l1 VDD GND LOADINV
+XL2 s2 l2 VDD GND LOADINV
+XL3 s3 l3 VDD GND LOADINV
+XL4 s4 l4 VDD GND LOADINV
+XL5 s5 l5 VDD GND LOADINV
+XL6 s6 l6 VDD GND LOADINV
+XL7 s7 l7 VDD GND LOADINV
+XLc c lc VDD GND LOADINV
+.ends
+*            a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin
+XBS z h h r h h h z z z h z z z z z h bs0 bs1 bs2 bs3 bs4 bs5 bs6 bs7 bsc VDD gnd ADDER8
+XBE z h h r h h h z z z h z z z z z h be0 be1 be2 be3 be4 be5 be6 be7 bec VDD gnd ADDER8_EXT
+XSS h z h r h h h z h z h z z z z z h z ss0 ss1 ss2 ss3 ss4 ss5 ss6 ss7 szs ssc VDD gnd SIMD8
+XSE h z h r h h h z h z h z z z z z h z se0 se1 se2 se3 se4 se5 se6 se7 sze sec VDD gnd SIMD8_EXT
+XMS h r r r h r r r h z z r h z z r z h ms0 ms1 ms2 ms3 ms4 ms5 ms6 ms7 mzs msc VDD gnd SIMD8
+XME h r r r h r r r h z z r h z z r z h me0 me1 me2 me3 me4 me5 me6 me7 mze mec VDD gnd SIMD8_EXT
+XL1 bs0 bs1 bs2 bs3 bs4 bs5 bs6 bs7 bsc VDD gnd L8
+XL2 be0 be1 be2 be3 be4 be5 be6 be7 bec VDD gnd L8
+XL3 ss0 ss1 ss2 ss3 ss4 ss5 ss6 ss7 ssc VDD gnd L8
+XL4 se0 se1 se2 se3 se4 se5 se6 se7 sec VDD gnd L8
+XL5 ms0 ms1 ms2 ms3 ms4 ms5 ms6 ms7 msc VDD gnd L8
+XL6 me0 me1 me2 me3 me4 me5 me6 me7 mec VDD gnd L8
+XLa szs la VDD gnd LOADINV
+XLb sze lb VDD gnd LOADINV
+XLc mzs lc VDD gnd LOADINV
+XLd mze ld VDD gnd LOADINV
+.tran 2p 2.6n
+.meas tran base_sch TRIG v(r) VAL=0.9 RISE=1 TARG v(bs7) VAL=0.9 RISE=1
+.meas tran base_lay TRIG v(r) VAL=0.9 RISE=1 TARG v(be7) VAL=0.9 RISE=1
+.meas tran mode0_sch TRIG v(r) VAL=0.9 RISE=1 TARG v(ss7) VAL=0.9 RISE=1
+.meas tran mode0_lay TRIG v(r) VAL=0.9 RISE=1 TARG v(se7) VAL=0.9 RISE=1
+.meas tran mode1_sch TRIG v(r) VAL=0.9 RISE=1 TARG v(ms3) VAL=0.9 RISE=LAST
+.meas tran mode1_lay TRIG v(r) VAL=0.9 RISE=1 TARG v(me3) VAL=0.9 RISE=LAST
+.control
+run
+set curplottitle=kushwanth_lanka-2025102072-P2-Q3-worst-case-both-modes
+plot v(r)+6 v(be7)+4 v(se7)+2 v(me3)
+.endc
+.end

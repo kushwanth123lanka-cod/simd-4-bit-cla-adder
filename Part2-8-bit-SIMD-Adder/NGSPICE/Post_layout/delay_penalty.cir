@@ -1,0 +1,73 @@
+* Part II Q4(a): delay penalty. A = 0xFF, B = 0x00, Cin toggling, Cin -> S7, every output on the load inverter.
+* All copies run side by side on the same inputs:
+*   b = baseline, s = SIMD mode 0, n = SIMD mode 0 without a load on cout0, m = SIMD mode 1
+*   _s = schematic, _e = extracted layout
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Logic_Gates/cells.cir
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Pre_layout/cla.cir
+.include ../Pre_layout/simd.cir
+.include simd8_ext.cir
+.include adder8_ext.cir
+Vdd VDD gnd 1.8
+Va a gnd 1.8
+Vz z gnd 0
+Vm m gnd 1.8
+VC cin gnd PULSE(0 1.8 1n 50p 50p 2.95n 6n)
+.subckt L8 s0 s1 s2 s3 s4 s5 s6 s7 c VDD GND
+XL0 s0 l0 VDD GND LOADINV
+XL1 s1 l1 VDD GND LOADINV
+XL2 s2 l2 VDD GND LOADINV
+XL3 s3 l3 VDD GND LOADINV
+XL4 s4 l4 VDD GND LOADINV
+XL5 s5 l5 VDD GND LOADINV
+XL6 s6 l6 VDD GND LOADINV
+XL7 s7 l7 VDD GND LOADINV
+XLc c lc VDD GND LOADINV
+.ends
+XBS a a a a a a a a z z z z z z z z cin b0s b1s b2s b3s b4s b5s b6s b7s bcs VDD gnd ADDER8
+XBE a a a a a a a a z z z z z z z z cin b0e b1e b2e b3e b4e b5e b6e b7e bce VDD gnd ADDER8_EXT
+XSS a a a a a a a a z z z z z z z z cin z s0s s1s s2s s3s s4s s5s s6s s7s c0s scs VDD gnd SIMD8
+XSE a a a a a a a a z z z z z z z z cin z s0e s1e s2e s3e s4e s5e s6e s7e c0e sce VDD gnd SIMD8_EXT
+XNE a a a a a a a a z z z z z z z z cin z n0e n1e n2e n3e n4e n5e n6e n7e c0n nce VDD gnd SIMD8_EXT
+XMS a a a a a a a a z z z z z z z z cin m m0s m1s m2s m3s m4s m5s m6s m7s c0m mcs VDD gnd SIMD8
+XME a a a a a a a a z z z z z z z z cin m m0e m1e m2e m3e m4e m5e m6e m7e c0k mce VDD gnd SIMD8_EXT
+XL1 b0s b1s b2s b3s b4s b5s b6s b7s bcs VDD gnd L8
+XL2 b0e b1e b2e b3e b4e b5e b6e b7e bce VDD gnd L8
+XL3 s0s s1s s2s s3s s4s s5s s6s s7s scs VDD gnd L8
+XL4 s0e s1e s2e s3e s4e s5e s6e s7e sce VDD gnd L8
+XL5 n0e n1e n2e n3e n4e n5e n6e n7e nce VDD gnd L8
+XL6 m0s m1s m2s m3s m4s m5s m6s m7s mcs VDD gnd L8
+XL7 m0e m1e m2e m3e m4e m5e m6e m7e mce VDD gnd L8
+XLA c0s lxa VDD gnd LOADINV
+XLB c0e lxb VDD gnd LOADINV
+XLD c0m lxd VDD gnd LOADINV
+XLE c0k lxe VDD gnd LOADINV
+.tran 2p 8n
+* Cin rising: S7 falls. Cin falling: S7 rises. Delay from 50 % Cin to 50 % S7.
+.meas tran base_sch_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(b7s) VAL=0.9 FALL=1
+.meas tran base_sch_lh TRIG v(cin) VAL=0.9 FALL=1 TARG v(b7s) VAL=0.9 RISE=1 TD=2n
+.meas tran base_lay_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(b7e) VAL=0.9 FALL=1
+.meas tran base_lay_lh TRIG v(cin) VAL=0.9 FALL=1 TARG v(b7e) VAL=0.9 RISE=1 TD=2n
+.meas tran simd_sch_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s7s) VAL=0.9 FALL=1
+.meas tran simd_sch_lh TRIG v(cin) VAL=0.9 FALL=1 TARG v(s7s) VAL=0.9 RISE=1 TD=2n
+.meas tran simd_lay_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s7e) VAL=0.9 FALL=1
+.meas tran simd_lay_lh TRIG v(cin) VAL=0.9 FALL=1 TARG v(s7e) VAL=0.9 RISE=1 TD=2n
+.meas tran noload_lay_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(n7e) VAL=0.9 FALL=1
+.meas tran noload_lay_lh TRIG v(cin) VAL=0.9 FALL=1 TARG v(n7e) VAL=0.9 RISE=1 TD=2n
+* mode 1: S7 must not move, and the low lane's slowest output is S3 / cout0
+.meas tran m1_s7e_min MIN v(m7e) FROM=0.5n TO=8n
+.meas tran m1_s7e_max MAX v(m7e) FROM=0.5n TO=8n
+.meas tran m1_s3_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(m3e) VAL=0.9 FALL=1
+.meas tran m1_s3_lh TRIG v(cin) VAL=0.9 FALL=1 TARG v(m3e) VAL=0.9 RISE=1 TD=2n
+.meas tran m1_c0_lh TRIG v(cin) VAL=0.9 RISE=1 TARG v(c0k) VAL=0.9 RISE=1
+.meas tran m1_c0_hl TRIG v(cin) VAL=0.9 FALL=1 TARG v(c0k) VAL=0.9 FALL=1 TD=2n
+* where the penalty comes from (Cin rising): arrival at the carry between the lanes, and at CLA1's Cin
+.meas tran c4_base_sch TRIG v(cin) VAL=0.9 RISE=1 TARG v(xbs.c4) VAL=0.9 RISE=1
+.meas tran c4_simd_sch TRIG v(cin) VAL=0.9 RISE=1 TARG v(c0s) VAL=0.9 RISE=1
+.meas tran cin1_simd_sch TRIG v(cin) VAL=0.9 RISE=1 TARG v(xss.cin1) VAL=0.9 RISE=1
+.control
+run
+set curplottitle=kushwanth_lanka-2025102072-P2-Q4a-delay-penalty
+plot v(cin)+4 v(b7e)+2 v(s7e)
+.endc
+.end

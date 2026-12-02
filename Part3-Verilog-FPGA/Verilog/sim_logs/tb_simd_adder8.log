@@ -1,0 +1,35 @@
+VCD info: dumpfile tb_simd_adder8.vcd opened for output.
+==========================================================
+ tb_simd_adder8 : 8-bit SIMD-reconfigurable adder
+==========================================================
+
+---- Phase 1: directed corner cases ----
+  PASS  mode=0  all zero : a=00 b=00 cin=0 -> sum=00 cout0=0 cout1=0
+  PASS  mode=0  worst case, cin=0 : a=ff b=00 cin=0 -> sum=ff cout0=0 cout1=0
+  PASS  mode=0  worst case, cin 0->1 (to S7) : a=ff b=00 cin=1 -> sum=00 cout0=1 cout1=1
+  PASS  mode=0  worst case, cin 1->0 : a=ff b=00 cin=0 -> sum=ff cout0=0 cout1=0
+  PASS  mode=0  carry crosses nibble boundary : a=0f b=01 cin=0 -> sum=10 cout0=1 cout1=0
+  PASS  mode=0  max + max + 1 : a=ff b=ff cin=1 -> sum=ff cout0=1 cout1=1
+  PASS  mode=0  MSB generate -> cout1 : a=80 b=80 cin=0 -> sum=00 cout0=0 cout1=1
+  PASS  mode=0  57 + 40 = 97 (0x61) : a=39 b=28 cin=0 -> sum=61 cout0=1 cout1=0
+  PASS  mode=1  all zero : a=00 b=00 cin=0 -> sum=00 cout0=0 cout1=0
+  PASS  mode=1  both lanes 1111+0000, cin=0 : a=ff b=00 cin=0 -> sum=ff cout0=0 cout1=0
+  PASS  mode=1  cin 0->1: low lane wraps, high lane must NOT : a=ff b=00 cin=1 -> sum=f0 cout0=1 cout1=0
+  PASS  mode=1  low lane overflows, carry blocked : a=0f b=01 cin=0 -> sum=00 cout0=1 cout1=0
+  PASS  mode=1  both lanes overflow : a=ff b=ff cin=1 -> sum=ef cout0=1 cout1=1
+  PASS  mode=1  high lane overflow only : a=80 b=80 cin=0 -> sum=00 cout0=0 cout1=1
+  PASS  mode=1  lanes: 3+2=5, 9+8=17 -> 0x51 : a=39 b=28 cin=0 -> sum=51 cout0=1 cout1=0
+  PASS  mode=0  mode toggle: 8-bit   -> 0x10 : a=0f b=01 cin=0 -> sum=10 cout0=1 cout1=0
+  PASS  mode=1  mode toggle: dual    -> 0x00 : a=0f b=01 cin=0 -> sum=00 cout0=1 cout1=0
+  PASS  mode=0  mode toggle: 8-bit   -> 0x10 : a=0f b=01 cin=0 -> sum=10 cout0=1 cout1=0
+  PASS  mode=1  mode toggle: dual    -> 0x00 : a=0f b=01 cin=0 -> sum=00 cout0=1 cout1=0
+  => 19 passed, 0 failed
+
+---- Phase 2: exhaustive 2 modes x 2 cin x 256 a x 256 b ----
+  => 262144 passed, 0 failed
+
+==========================================================
+ tb_simd_adder8 SUMMARY : 262163 passed, 0 failed
+ RESULT: ALL TESTS PASSED
+==========================================================
+../tb/tb_simd_adder8.v:177: $finish called at 2621630000 (1ps)

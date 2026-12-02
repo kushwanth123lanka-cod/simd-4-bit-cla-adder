@@ -1,0 +1,76 @@
+* 4-bit carry look-ahead adder: P/G block, CLA (carry) block, sum block, and the full adder
+* Uses INV / NAND2 / NOR2 / AOI21 / OAI21 / XOR2 / XNOR2 from cells.cir (all unit size, S = 1).
+* Include TSMC_180nm.txt and cells.cir first. Pin order is always: inputs..., outputs..., VDD, GND
+*
+* Why this structure (details and sources are in the report):
+*  1. Carries use t = a + b ("transmit", from a fast NOR2) instead of p = a xor b. The slow XOR p is only
+*     needed by the sum, so it is off the carry path.
+*  2. Every carry is c_k = G[k-1:0] + T[k-1:0].c0. The group terms G, T depend only on a and b and are
+*     built in a 2-level tree of 2-input AOI21/OAI21 gates (no stack deeper than 2).
+*  3. c0 enters last: one AOI21/OAI21 per carry, on the input next to the output.
+*  4. Inverting logic throughout: NAND2/NOR2 give g', t' directly, levels alternate OAI / AOI, and the
+*     sum uses XNOR where the carry arrives inverted (c2'). No inverter is wasted on the critical path.
+*
+* gate sizes (multiples of the unit Wn = 0.9u / Wp = 1.8u), all unit size after a sizing study
+.param s_p=1.0
+.param s_gb=1.0
+.param s_tb=1.0
+.param s_c0b=1.0
+.param s_g1=1.0
+.param s_t1=1.0
+.param s_i2=1.0
+.param s_g2=1.0
+.param s_t2=1.0
+.param s_c=1.0
+.param s_s=1.0
+
+* ---------------- P/G block: p = a xor b (for the sum), g' = (a.b)', t' = (a + b)' (for the carries) ----------------
+.subckt PG4 a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 VDD GND
+XP0 a0 b0 p0 VDD GND XOR2 S={s_p}
+XP1 a1 b1 p1 VDD GND XOR2 S={s_p}
+XP2 a2 b2 p2 VDD GND XOR2 S={s_p}
+XP3 a3 b3 p3 VDD GND XOR2 S={s_p}
+XG0 a0 b0 gb0 VDD GND NAND2 S={s_gb}
+XG1 a1 b1 gb1 VDD GND NAND2 S={s_gb}
+XG2 a2 b2 gb2 VDD GND NAND2 S={s_gb}
+XG3 a3 b3 gb3 VDD GND NAND2 S={s_gb}
+XT0 a0 b0 tb0 VDD GND NOR2 S={s_tb}
+XT1 a1 b1 tb1 VDD GND NOR2 S={s_tb}
+XT2 a2 b2 tb2 VDD GND NOR2 S={s_tb}
+XT3 a3 b3 tb3 VDD GND NOR2 S={s_tb}
+.ends PG4
+
+* inputs gb = g', tb = t' (straight from NAND2 / NOR2). outputs c1, c2b = c2', c3, c4
+.subckt CLA4 gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 c0 c1 c2b c3 c4 VDD GND
+XC0B c0 c0b VDD GND INV S={s_c0b}
+* level 1 (complement in, true out): 2-bit groups 1:0 and 3:2
+XG10 tb1 gb0 gb1 G10 VDD GND OAI21 S={s_g1}
+XT10 tb1 tb0 T10 VDD GND NOR2 S={s_t1}
+XG32 tb3 gb2 gb3 G32 VDD GND OAI21 S={s_g1}
+XT32 tb3 tb2 T32 VDD GND NOR2 S={s_t1}
+* level 2 (true in, complement out): groups 2:0 and 3:0
+XIG2 gb2 g2 VDD GND INV S={s_i2}
+XIT2 tb2 t2 VDD GND INV S={s_i2}
+XG20 t2  G10 g2  G20b VDD GND AOI21 S={s_g2}
+XT20 t2  T10 T20b VDD GND NAND2 S={s_t2}
+XG30 T32 G10 G32 G30b VDD GND AOI21 S={s_g2}
+XT30 T32 T10 T30b VDD GND NAND2 S={s_t2}
+* carries c_k = G + T.c0 (c0 or c0' on the input next to the output)
+XC1 tb0  c0b gb0  c1  VDD GND OAI21 S={s_c}
+XC2 T10  c0  G10  c2b VDD GND AOI21 S={s_c}
+XC3 T20b c0b G20b c3  VDD GND OAI21 S={s_c}
+XC4 T30b c0b G30b c4  VDD GND OAI21 S={s_c}
+.ends CLA4
+
+.subckt SUM4 p0 p1 p2 p3 c0 c1 c2b c3 s0 s1 s2 s3 VDD GND
+XS0 p0 c0  s0 VDD GND XOR2 S={s_s}
+XS1 p1 c1  s1 VDD GND XOR2 S={s_s}
+XS2 p2 c2b s2 VDD GND XNOR2 S={s_s}
+XS3 p3 c3  s3 VDD GND XOR2 S={s_s}
+.ends SUM4
+
+.subckt CLA_ADDER4 a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 VDD GND
+XPG  a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 VDD GND PG4
+XCLA gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 c0 c1 c2b c3 c4 VDD GND CLA4
+XSUM p0 p1 p2 p3 c0 c1 c2b c3 s0 s1 s2 s3 VDD GND SUM4
+.ends CLA_ADDER4

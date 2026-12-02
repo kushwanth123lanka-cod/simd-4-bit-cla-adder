@@ -1,0 +1,50 @@
+* Part I: pg4 -- schematic vs post-layout (extracted), all 256 input patterns
+* inputs count in binary (a0 = bit 0), one pattern every 1 ns
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include ../Pre_layout/cla.cir
+.include pg4_ext.cir
+Vdd VDD gnd 1.8
+Va0 a0 gnd PULSE(0 1.8 1n 50p 50p 950p 2n)
+Va1 a1 gnd PULSE(0 1.8 2n 50p 50p 1950p 4n)
+Va2 a2 gnd PULSE(0 1.8 4n 50p 50p 3950p 8n)
+Va3 a3 gnd PULSE(0 1.8 8n 50p 50p 7950p 16n)
+Vb0 b0 gnd PULSE(0 1.8 16n 50p 50p 15950p 32n)
+Vb1 b1 gnd PULSE(0 1.8 32n 50p 50p 31950p 64n)
+Vb2 b2 gnd PULSE(0 1.8 64n 50p 50p 63950p 128n)
+Vb3 b3 gnd PULSE(0 1.8 128n 50p 50p 127950p 256n)
+XS a0 a1 a2 a3 b0 b1 b2 b3 p0_s p1_s p2_s p3_s gb0_s gb1_s gb2_s gb3_s tb0_s tb1_s tb2_s tb3_s VDD gnd PG4
+XE a0 a1 a2 a3 b0 b1 b2 b3 p0_e p1_e p2_e p3_e gb0_e gb1_e gb2_e gb3_e tb0_e tb1_e tb2_e tb3_e VDD gnd PG4_EXT
+XLp0s p0_s lp0s VDD gnd LOADINV
+XLp0e p0_e lp0e VDD gnd LOADINV
+XLp1s p1_s lp1s VDD gnd LOADINV
+XLp1e p1_e lp1e VDD gnd LOADINV
+XLp2s p2_s lp2s VDD gnd LOADINV
+XLp2e p2_e lp2e VDD gnd LOADINV
+XLp3s p3_s lp3s VDD gnd LOADINV
+XLp3e p3_e lp3e VDD gnd LOADINV
+XLgb0s gb0_s lgb0s VDD gnd LOADINV
+XLgb0e gb0_e lgb0e VDD gnd LOADINV
+XLgb1s gb1_s lgb1s VDD gnd LOADINV
+XLgb1e gb1_e lgb1e VDD gnd LOADINV
+XLgb2s gb2_s lgb2s VDD gnd LOADINV
+XLgb2e gb2_e lgb2e VDD gnd LOADINV
+XLgb3s gb3_s lgb3s VDD gnd LOADINV
+XLgb3e gb3_e lgb3e VDD gnd LOADINV
+XLtb0s tb0_s ltb0s VDD gnd LOADINV
+XLtb0e tb0_e ltb0e VDD gnd LOADINV
+XLtb1s tb1_s ltb1s VDD gnd LOADINV
+XLtb1e tb1_e ltb1e VDD gnd LOADINV
+XLtb2s tb2_s ltb2s VDD gnd LOADINV
+XLtb2e tb2_e ltb2e VDD gnd LOADINV
+XLtb3s tb3_s ltb3s VDD gnd LOADINV
+XLtb3e tb3_e ltb3e VDD gnd LOADINV
+.tran 20p 256n
+.control
+run
+linearize v(a0) v(a1) v(a2) v(a3) v(b0) v(b1) v(b2) v(b3) v(p0_s) v(p0_e) v(p1_s) v(p1_e) v(p2_s) v(p2_e) v(p3_s) v(p3_e) v(gb0_s) v(gb0_e) v(gb1_s) v(gb1_e) v(gb2_s) v(gb2_e) v(gb3_s) v(gb3_e) v(tb0_s) v(tb0_e) v(tb1_s) v(tb1_e) v(tb2_s) v(tb2_e) v(tb3_s) v(tb3_e)
+wrdata verify_pg4.txt v(a0) v(a1) v(a2) v(a3) v(b0) v(b1) v(b2) v(b3) v(p0_s) v(p0_e) v(p1_s) v(p1_e) v(p2_s) v(p2_e) v(p3_s) v(p3_e) v(gb0_s) v(gb0_e) v(gb1_s) v(gb1_e) v(gb2_s) v(gb2_e) v(gb3_s) v(gb3_e) v(tb0_s) v(tb0_e) v(tb1_s) v(tb1_e) v(tb2_s) v(tb2_e) v(tb3_s) v(tb3_e)
+set curplottitle=kushwanth_lanka-2025102072-P1-pg4-sch-vs-layout
+plot v(p0_s)+0 v(p0_e)+0 v(p1_s)+2 v(p1_e)+2 v(p2_s)+4 v(p2_e)+4 v(p3_s)+6 v(p3_e)+6 v(gb0_s)+8 v(gb0_e)+8 v(gb1_s)+10 v(gb1_e)+10 v(gb2_s)+12 v(gb2_e)+12 v(gb3_s)+14 v(gb3_e)+14 v(tb0_s)+16 v(tb0_e)+16 v(tb1_s)+18 v(tb1_e)+18 v(tb2_s)+20 v(tb2_e)+20 v(tb3_s)+22 v(tb3_e)+22 xlimit 0 32n
+.endc
+.end

@@ -1,0 +1,26 @@
+* Part II side check (Part I files are only read): the slowest mode 1 vector, run on the Part I adder alone.
+* 5 + 1 -> 15 + 9, Cin = 0: a1, a3 and b3 rise together. Every output on the load inverter.
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Logic_Gates/cells.cir
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Pre_layout/cla.cir
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Post_layout/adder4_ext.cir
+Vdd VDD gnd 1.8
+Vh h gnd 1.8
+Vz z gnd 0
+Vr r gnd PULSE(0 1.8 1n 50p 50p 1.45n 3n)
+XS h r h r h z z r z s0 s1 s2 s3 c4 VDD gnd CLA_ADDER4
+XE h r h r h z z r z e0 e1 e2 e3 d4 VDD gnd ADDER4_EXT
+XL0 s0 l0 VDD gnd LOADINV
+XL1 s1 l1 VDD gnd LOADINV
+XL2 s2 l2 VDD gnd LOADINV
+XL3 s3 l3 VDD gnd LOADINV
+XL4 c4 l4 VDD gnd LOADINV
+XM0 e0 m0 VDD gnd LOADINV
+XM1 e1 m1 VDD gnd LOADINV
+XM2 e2 m2 VDD gnd LOADINV
+XM3 e3 m3 VDD gnd LOADINV
+XM4 d4 m4 VDD gnd LOADINV
+.tran 2p 2.4n
+.meas tran part1_sch TRIG v(r) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 RISE=LAST
+.meas tran part1_lay TRIG v(r) VAL=0.9 RISE=1 TARG v(e3) VAL=0.9 RISE=LAST
+.end

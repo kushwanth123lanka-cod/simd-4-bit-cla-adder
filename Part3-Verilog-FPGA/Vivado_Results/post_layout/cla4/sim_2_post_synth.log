@@ -1,0 +1,7 @@
+Time resolution is 1 ps
+--------------------------------------------------------------
+ cla4_reg : 520 vectors checked, 520 passed, 0 failed
+ Largest delay from a rising clock edge to a sum/cout change: 0.100 ns
+ RESULT: ALL TESTS PASSED
+--------------------------------------------------------------
+$finish called at time : 21040 ns : File "C:/Users/nbhar/kushwanth/part3_for_vivado/part3/post_layout/tb_post_cla4.v" Line 122

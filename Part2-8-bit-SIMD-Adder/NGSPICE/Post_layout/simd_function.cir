@@ -1,0 +1,33 @@
+* Part II Q1: what SIMD_MODE does. A = 0x0F, b0 toggling, B[7:1] = 0, Cin = 0.
+* b0 = 1 gives 0x0F + 0x01: CLA0 makes a carry out (cout0 = 1).
+* Mode 0: the carry goes on into CLA1, S4 = 1, so the sum is 0x10.
+* Mode 1: the carry is blocked, S4 stays 0, so the two lanes read 0x0 and 0x0.
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Logic_Gates/cells.cir
+.include ../../../Part1-4-bit-CLA-Adder/NGSPICE/Pre_layout/cla.cir
+.include ../Pre_layout/simd.cir
+.include simd8_ext.cir
+Vdd VDD gnd 1.8
+Vh h gnd 1.8
+Vz z gnd 0
+Vb b0 gnd PULSE(0 1.8 1n 50p 50p 1.95n 4n)
+Vm simd gnd PWL(0 0 7.975n 0 8.025n 1.8)
+XS h h h h z z z z b0 z z z z z z z z simd s0s s1s s2s s3s s4s s5s s6s s7s c0s c1s VDD gnd SIMD8
+XE h h h h z z z z b0 z z z z z z z z simd s0e s1e s2e s3e s4e s5e s6e s7e c0e c1e VDD gnd SIMD8_EXT
+XLa s4s la VDD gnd LOADINV
+XLb s4e lb VDD gnd LOADINV
+XLc c0s lc VDD gnd LOADINV
+XLd c0e ld VDD gnd LOADINV
+.tran 5p 16n
+* mode 0 (carry out = 1): S4 high. mode 1: S4 stays low even though cout0 is high.
+.meas tran m0_s4s FIND v(s4s) AT=2.5n
+.meas tran m0_s4e FIND v(s4e) AT=2.5n
+.meas tran m1_c0e FIND v(c0e) AT=10.5n
+.meas tran m1_s4_max_s MAX v(s4s) FROM=8.6n TO=16n
+.meas tran m1_s4_max_e MAX v(s4e) FROM=8.6n TO=16n
+.control
+run
+set curplottitle=kushwanth_lanka-2025102072-P2-Q1-simd-mode-function
+plot v(simd)+6 v(c0e)+4 v(s4s)+2 v(s4e)
+.endc
+.end

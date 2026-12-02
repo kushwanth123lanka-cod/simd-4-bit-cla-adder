@@ -1,0 +1,45 @@
+* Part I Q5: D flip-flop -- schematic vs post-layout (extracted from MAGIC)
+* Q drives the specified load inverter
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include dff_ext.cir
+
+Vdd VDD gnd 1.8
+* 500 MHz clock (period 2 ns), rising edges at 0, 2, 4, ... ns
+VCLK CLK gnd PULSE(0 1.8 0 50p 50p 0.95n 2n)
+* D changes in the middle of the low clock phase, never at an edge
+VD D gnd PWL(0 0  1.5n 0  1.55n 1.8  5.5n 1.8  5.55n 0  7.5n 0  7.55n 1.8  9.5n 1.8  9.55n 0  12.3n 0  12.35n 1.8  12.6n 1.8  12.65n 0)
+
+X1 D CLK Q VDD gnd DFF
+X2 D CLK qe VDD gnd DFF_EXT
+XLE qe qle VDD gnd LOADINV
+XL Q ql VDD gnd LOADINV
+
+.tran 5p 16n
+
+.control
+run
+* Q after each rising edge (edges at 2, 4, 6, ... ns; sample 0.5 ns later)
+meas tran q_e2 FIND v(q) AT=2.5n
+meas tran ext_q_e2 FIND v(qe) AT=2.5n
+meas tran q_e4 FIND v(q) AT=4.5n
+meas tran ext_q_e4 FIND v(qe) AT=4.5n
+meas tran q_e6 FIND v(q) AT=6.5n
+meas tran ext_q_e6 FIND v(qe) AT=6.5n
+meas tran q_e8 FIND v(q) AT=8.5n
+meas tran ext_q_e8 FIND v(qe) AT=8.5n
+meas tran q_e10 FIND v(q) AT=10.5n
+meas tran ext_q_e10 FIND v(qe) AT=10.5n
+meas tran q_e12 FIND v(q) AT=12.5n
+meas tran ext_q_e12 FIND v(qe) AT=12.5n
+meas tran q_e14 FIND v(q) AT=14.5n
+meas tran ext_q_e14 FIND v(qe) AT=14.5n
+* clock-to-Q delay, 50% CLK rising to 50% Q
+meas tran tcq_lh TRIG v(clk) VAL=0.9 RISE=2 TARG v(q) VAL=0.9 RISE=1
+meas tran ext_tcq_lh TRIG v(clk) VAL=0.9 RISE=2 TARG v(qe) VAL=0.9 RISE=1
+meas tran tcq_hl TRIG v(clk) VAL=0.9 RISE=4 TARG v(q) VAL=0.9 FALL=1 TD=5n
+meas tran ext_tcq_hl TRIG v(clk) VAL=0.9 RISE=4 TARG v(qe) VAL=0.9 FALL=1 TD=5n
+set curplottitle=kushwanth_lanka-2025102072-P1-Q5-dff-sch-vs-layout
+plot v(clk)+4 v(d)+2 v(q) v(qe)
+.endc
+.end

@@ -1,0 +1,40 @@
+* Part I Q11 (POST-LAYOUT): average dynamic power of the extracted adder (adder4.mag) at fmax
+* T = clock period (one new vector per period). Default: fmax = 1/(tcq + tpd,max + tsetup), post-layout: worst TSPC clock-to-Q
+* 137.1 ps + true worst tpd,max 709.1 ps (all 261,632 input changes) + setup 77.9 ps = 924.1 ps -> T = 924.1 ps (1.082 GHz). TPD = tpd,max used for the PDP.
+* The 20 test vectors of full_circuit.cir are applied one per clock period T (a new vector every cycle).
+* The adder has its own supply (Vadd) so the load inverters' power is not counted.
+.include ../../Technology_Files/TSMC_180nm.txt
+.include ../Logic_Gates/cells.cir
+.include adder4_ext.cir
+.param T=924.1p
+.param TPD=709.1p
+.param tr=50p
+Vdd VDD gnd 1.8
+Vadd VADD gnd 1.8
+Va0 a0 gnd PWL(0 0.0 {1*T} 0.0 {1*T+tr} 1.8 {5*T} 1.8 {5*T+tr} 0.0 {6*T} 0.0 {6*T+tr} 1.8 {11*T} 1.8 {11*T+tr} 0.0 {13*T} 0.0 {13*T+tr} 1.8 {15*T} 1.8 {15*T+tr} 0.0 {16*T} 0.0 {16*T+tr} 1.8 {17*T} 1.8 {17*T+tr} 0.0)
+Va1 a1 gnd PWL(0 0.0 {1*T} 0.0 {1*T+tr} 1.8 {5*T} 1.8 {5*T+tr} 0.0 {6*T} 0.0 {6*T+tr} 1.8 {7*T} 1.8 {7*T+tr} 0.0 {10*T} 0.0 {10*T+tr} 1.8 {11*T} 1.8 {11*T+tr} 0.0 {13*T} 0.0 {13*T+tr} 1.8 {16*T} 1.8 {16*T+tr} 0.0 {17*T} 0.0 {17*T+tr} 1.8 {18*T} 1.8 {18*T+tr} 0.0)
+Va2 a2 gnd PWL(0 0.0 {1*T} 0.0 {1*T+tr} 1.8 {5*T} 1.8 {5*T+tr} 0.0 {6*T} 0.0 {6*T+tr} 1.8 {9*T} 1.8 {9*T+tr} 0.0 {13*T} 0.0 {13*T+tr} 1.8 {15*T} 1.8 {15*T+tr} 0.0 {17*T} 0.0 {17*T+tr} 1.8 {19*T} 1.8 {19*T+tr} 0.0)
+Va3 a3 gnd PWL(0 0.0 {1*T} 0.0 {1*T+tr} 1.8 {5*T} 1.8 {5*T+tr} 0.0 {6*T} 0.0 {6*T+tr} 1.8 {7*T} 1.8 {7*T+tr} 0.0 {9*T} 0.0 {9*T+tr} 1.8 {10*T} 1.8 {10*T+tr} 0.0 {11*T} 0.0 {11*T+tr} 1.8 {12*T} 1.8 {12*T+tr} 0.0 {13*T} 0.0 {13*T+tr} 1.8 {14*T} 1.8 {14*T+tr} 0.0 {15*T} 0.0 {15*T+tr} 1.8 {16*T} 1.8 {16*T+tr} 0.0 {18*T} 0.0 {18*T+tr} 1.8 {19*T} 1.8 {19*T+tr} 0.0)
+Vb0 b0 gnd PWL(0 0.0 {4*T} 0.0 {4*T+tr} 1.8 {5*T} 1.8 {5*T+tr} 0.0 {6*T} 0.0 {6*T+tr} 1.8 {7*T} 1.8 {7*T+tr} 0.0 {9*T} 0.0 {9*T+tr} 1.8 {10*T} 1.8 {10*T+tr} 0.0 {13*T} 0.0 {13*T+tr} 1.8 {14*T} 1.8 {14*T+tr} 0.0 {15*T} 0.0 {15*T+tr} 1.8 {19*T} 1.8 {19*T+tr} 0.0)
+Vb1 b1 gnd PWL(0 0.0 {6*T} 0.0 {6*T+tr} 1.8 {10*T} 1.8 {10*T+tr} 0.0 {13*T} 0.0 {13*T+tr} 1.8 {14*T} 1.8 {14*T+tr} 0.0 {16*T} 0.0 {16*T+tr} 1.8 {17*T} 1.8 {17*T+tr} 0.0 {18*T} 0.0 {18*T+tr} 1.8 {19*T} 1.8 {19*T+tr} 0.0)
+Vb2 b2 gnd PWL(0 0.0 {6*T} 0.0 {6*T+tr} 1.8 {7*T} 1.8 {7*T+tr} 0.0 {9*T} 0.0 {9*T+tr} 1.8 {11*T} 1.8 {11*T+tr} 0.0 {13*T} 0.0 {13*T+tr} 1.8 {14*T} 1.8 {14*T+tr} 0.0 {15*T} 0.0 {15*T+tr} 1.8 {17*T} 1.8 {17*T+tr} 0.0)
+Vb3 b3 gnd PWL(0 0.0 {6*T} 0.0 {6*T+tr} 1.8 {9*T} 1.8 {9*T+tr} 0.0 {10*T} 0.0 {10*T+tr} 1.8 {12*T} 1.8 {12*T+tr} 0.0 {13*T} 0.0 {13*T+tr} 1.8 {15*T} 1.8 {15*T+tr} 0.0 {16*T} 0.0 {16*T+tr} 1.8 {18*T} 1.8 {18*T+tr} 0.0)
+Vc0 c0 gnd PWL(0 0.0 {2*T} 0.0 {2*T+tr} 1.8 {3*T} 1.8 {3*T+tr} 0.0 {6*T} 0.0 {6*T+tr} 1.8 {7*T} 1.8 {7*T+tr} 0.0 {8*T} 0.0 {8*T+tr} 1.8 {9*T} 1.8 {9*T+tr} 0.0 {10*T} 0.0 {10*T+tr} 1.8 {11*T} 1.8 {11*T+tr} 0.0 {12*T} 0.0 {12*T+tr} 1.8 {13*T} 1.8 {13*T+tr} 0.0 {14*T} 0.0 {14*T+tr} 1.8 {16*T} 1.8 {16*T+tr} 0.0 {17*T} 0.0 {17*T+tr} 1.8 {18*T} 1.8 {18*T+tr} 0.0)
+X1 a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 VADD gnd ADDER4_EXT
+XL0 s0 l0 VDD gnd LOADINV
+XL1 s1 l1 VDD gnd LOADINV
+XL2 s2 l2 VDD gnd LOADINV
+XL3 s3 l3 VDD gnd LOADINV
+XL4 c4 l4 VDD gnd LOADINV
+.tran 2p {20*T}
+* measured over cycles 2..20 (the first cycles only charge the nodes up)
+.meas tran iavg AVG i(vadd) FROM={2*T} TO={20*T}
+.meas tran pavg PARAM='-1.8*iavg'
+.meas tran pdp PARAM='pavg*TPD'
+.control
+run
+* P = VDD/T' * integral of I(VDD) over T1..T2 (T' = T2 - T1), over the last 18 vectors (cycles 2..20)
+set curplottitle=kushwanth_lanka-2025102072-P1-Q11-adder-supply-current
+plot -i(vadd)
+.endc
+.end
